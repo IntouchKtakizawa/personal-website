@@ -1,231 +1,385 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kenta Takizawa | Software Developer</title>
-<meta name="description" content="Kenta Takizawa is an indie software developer in Bangkok. Explore StageWrite Studio, KineticForm, JARVIS, DebateAI, Little World and Midpoint.">
-<meta name="theme-color" content="#101d25">
-<meta property="og:title" content="Kenta Takizawa | Software Developer">
-<meta property="og:description" content="Software projects, AI experiments and what I am learning as a software developer in Bangkok.">
-<meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer>
-</script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="header">
-<div class="nav-wrap">
-<a class="brand" href="#main" aria-label="Kenta home">~/Kenta<span class="brand-dot">.</span>
-</a>
-<nav aria-label="Main navigation">
-<a href="#projects">Projects</a>
-<a href="#about">About</a>
-<a href="#experience">Experience</a>
-<a href="#contact">Contact</a>
-</nav>
-</div>
-</header>
-<main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-copy">
-<p class="eyebrow">
-<span class="status-dot" aria-hidden="true">
-</span> Software developer · Bangkok, Thailand</p>
-<h1 id="hero-title">Hi, I’m Kenta.<br>I build software<br>
-<span>and keep learning.</span>
-</h1>
-<p class="intro">I’m an indie software developer. I turn ideas from music, everyday life and my interest in AI into projects I can use and improve.</p>
-<div class="actions">
-<a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span>
-</a>
-<a class="button secondary" href="https://github.com/IntouchKtakizawa">GitHub ↗</a>
-</div>
-<p class="hero-note">Looking for job shadowing or work experience with a development team.</p>
-</div>
-<aside class="hero-aside" aria-label="Current focus">
-<p class="mono">~/kenta/current-focus</p>
-<div class="focus-item">
-<span>01 / SOFTWARE</span>
-<p>Web and mobile apps<br>built around real interests.</p>
-</div>
-<div class="focus-item">
-<span>02 / AI</span>
-<p>Tool calling, local models<br>and AI-assisted development.</p>
-</div>
-<div class="focus-item">
-<span>03 / LEARNING</span>
-<p>How a professional team<br>builds, tests and ships.</p>
-</div>
-<p class="aside-footer">Intouch Kenta Takizawa<br>Software developer · Bangkok</p>
-</aside>
-</section>
-<section id="projects" class="section wrap">
-<div class="section-head">
-<div>
-<p class="eyebrow">01 / Selected work</p>
-<h2>Projects I’m building.</h2>
-</div>
-<p>Personal projects and experiments.<br>Source code and setup details are on GitHub.</p>
-</div>
-<div class="project-grid">
-<article class="project-card">
-<div class="project-top">
-<span class="mono">01</span>
-<span class="project-kind">Personal project</span>
-</div>
-<h3>StageWrite Studio</h3>
-<p class="project-tagline">Music tools for ideas I want to develop myself.</p>
-<p>A browser songwriting workspace with editable chord progressions, instrument views, playback and MIDI / MusicXML export. The current engine uses deterministic music-theory rules and Web Audio, with projects saved locally.</p>
-<p class="stack">JavaScript · Web Audio · localStorage</p>
-<div class="project-links">
-<a href="https://github.com/IntouchKtakizawa/stagewrite-ai" aria-label="StageWrite Studio source on GitHub">Source ↗</a>
-<a href="https://intouchktakizawa.github.io/stagewrite-ai/" aria-label="Open StageWrite Studio">Open project ↗</a>
-</div>
-</article>
-<article class="project-card">
-<div class="project-top">
-<span class="mono">02</span>
-<span class="project-kind">Personal project</span>
-</div>
-<h3>KineticForm</h3>
-<p class="project-tagline">A workout planner built around the session.</p>
-<p>A mobile-first app for planning workouts, logging sets and tracking progress. Uses React Native, Expo and TypeScript with device-local persistence and optional Google Calendar scheduling.</p>
-<p class="stack">React Native · Expo · TypeScript</p>
-<div class="project-links">
-<a href="https://github.com/IntouchKtakizawa/KineticForm" aria-label="KineticForm source on GitHub">Source ↗</a>
-<a href="https://intouchktakizawa.github.io/KineticForm/" aria-label="Open KineticForm">Open project ↗</a>
-</div>
-</article>
-<article class="project-card">
-<div class="project-top">
-<span class="mono">03</span>
-<span class="project-kind">Personal project</span>
-</div>
-<h3>JARVIS</h3>
-<p class="project-tagline">My personal AI assistant experiment.</p>
-<p>A browser interface backed by a local Node.js server, with model tool calling, saved conversations, notes and voice features. The public interface needs the local backend; model inference can use a connected cloud provider or Ollama.</p>
-<p class="stack">JavaScript · Node.js · AI tool calling</p>
-<div class="project-links">
-<a href="https://github.com/IntouchKtakizawa/jarvis-local-assistant" aria-label="JARVIS source on GitHub">Source ↗</a>
-<span class="setup-note">Local setup required</span>
-</div>
-</article>
-<article class="project-card">
-<div class="project-top">
-<span class="mono">04</span>
-<span class="project-kind">Personal project</span>
-</div>
-<h3>DebateAI</h3>
-<p class="project-tagline">Exploring how AI can help develop an argument.</p>
-<p>A debate workspace with timed speech drafts, round history and structured model responses. Built with Next.js and TypeScript, with Ollama and a local provider bridge. The public sample is prewritten; live AI needs a model connection.</p>
-<p class="stack">Next.js · TypeScript · Zod · Ollama</p>
-<div class="project-links">
-<a href="https://github.com/IntouchKtakizawa/DebateAI" aria-label="DebateAI source on GitHub">Source ↗</a>
-<a href="https://intouchktakizawa.github.io/DebateAI/" aria-label="Open DebateAI">Open project ↗</a>
-</div>
-</article>
-<article class="project-card">
-<div class="project-top">
-<span class="mono">05</span>
-<span class="project-kind">Personal project</span>
-</div>
-<h3>Little World / AI Town</h3>
-<p class="project-tagline">A sandbox for people, places and simulation rules.</p>
-<p>A JavaScript and Canvas world with resident routines, needs, relationships and saved state, extended with city-building and map systems. Behavior runs locally using simulation rules; this version does not call a language model.</p>
-<p class="stack">JavaScript · Canvas · simulation · local saves</p>
-<div class="project-links">
-<a href="https://github.com/IntouchKtakizawa/little-world-ai-town" aria-label="Little World / AI Town source on GitHub">Source ↗</a>
-<a href="https://intouchktakizawa.github.io/little-world-ai-town/" aria-label="Open Little World / AI Town">Open project ↗</a>
-</div>
-</article>
-<article class="project-card">
-<div class="project-top">
-<span class="mono">06</span>
-<span class="project-kind">Personal project</span>
-</div>
-<h3>Midpoint</h3>
-<p class="project-tagline">Finding a meeting place that works for everyone.</p>
-<p>A web project that explores fair meeting points using OpenStreetMap and OSRM travel-time routing. It grew out of the everyday problem of choosing somewhere convenient for a group.</p>
-<p class="stack">Web development · OpenStreetMap · OSRM</p>
-<div class="project-links">
-<a href="https://github.com/IntouchKtakizawa/Midpoint" aria-label="Midpoint source on GitHub">Source ↗</a>
-<a href="https://midpointopensource.netlify.app/" aria-label="Open Midpoint">Open project ↗</a>
-</div>
-</article>
-</div>
-<p class="project-footnote">StageWrite Studio is in the <code>stagewrite-ai</code> repository. Project names containing “AI” do not always mean they use a language model.</p>
-<a class="text-link" href="https://github.com/IntouchKtakizawa?tab=repositories">More work on GitHub ↗</a>
-</section>
-<section id="about" class="section wrap about-layout">
-<div>
-<p class="eyebrow">02 / About me</p>
-<h2>I like understanding<br>how the pieces connect.</h2>
-</div>
-<div class="about-copy">
-<p>Software gives me a way to try an idea, see where it breaks and work on it again.</p>
-<p>I use AI tools such as ChatGPT, Claude and Gemini for research, debugging and iterating on projects. AI-assisted development is part of how I work, and I’m still building my understanding of the code and the decisions behind it.</p>
-<p>Music and theatre are part of that too. I play guitar, bass and drums, and my interest in writing music led to StageWrite. Working on theatre tech made me want to understand the whole system, beyond my own station.</p>
-</div>
-</section>
-<section id="skills" class="section wrap">
-<p class="eyebrow">03 / Tools and skills</p>
-<h2>What I’m working with.</h2>
-<div class="skills-grid">
-<div>
-<h3>Web and mobile</h3>
-<p>HTML, CSS, JavaScript, TypeScript<br>React Native, Expo, Next.js</p>
-</div>
-<div>
-<h3>Systems and integrations</h3>
-<p>Node.js, GitHub, API integration<br>Web Audio, Canvas, browser storage</p>
-</div>
-<div>
-<h3>AI and learning</h3>
-<p>AI-assisted development, model tool calling<br>Ollama experiments, Python basics</p>
-</div>
-</div>
-<p class="muted">These are technologies used in my projects, rather than a claim of professional-level expertise in each.</p>
-</section>
-<section id="experience" class="section wrap">
-<p class="eyebrow">04 / Experience</p>
-<h2>Building and working with others.</h2>
-<div class="experience-list">
-<article>
-<div>
-<h3>Independent software projects</h3>
-<p class="muted">Personal development</p>
-</div>
-<p>Developing web and mobile projects with AI assistance, working through interface changes, debugging and integrations. My GitHub repositories show the implementations and their current limitations.</p>
-</article>
-<article>
-<div>
-<h3>Taxi-company website</h3>
-<p class="muted">Website contribution</p>
-</div>
-<p>Helped with a website for a taxi company, alongside my own software projects.</p>
-</article>
-</div>
-</section>
-<section id="contact" class="contact-section">
-<div class="wrap contact-inner">
-<div>
-<p class="eyebrow">05 / Get in touch</p>
-<h2>I’d like to learn<br>from a development team.</h2>
-<p>I’m interested in software and AI, and looking for a chance to observe how a team works and contribute where I can.</p>
-<a class="contact-email" href="mailto:intouch.k.takizawa@gmail.com">intouch.k.takizawa@gmail.com ↗</a>
-</div>
-<div class="contact-links">
-<a href="https://github.com/IntouchKtakizawa">GitHub <span>↗</span>
-</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="wrap footer">
-<span>© <span id="year">2026</span> Intouch Kenta Takizawa</span>
-<span>Bangkok · Updated November 2026</span>
-</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kenta Takizawa | Software Developer</title>
+    <meta
+      name="description"
+      content="Kenta Takizawa is an indie software developer in Bangkok. Explore StageWrite Studio, KineticForm, JARVIS, DebateAI, Little World and Midpoint."
+    />
+    <meta name="theme-color" content="#101d25" />
+    <meta property="og:title" content="Kenta Takizawa | Software Developer" />
+    <meta
+      property="og:description"
+      content="Software projects, AI experiments and what I am learning as a software developer in Bangkok."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="nav-wrap">
+        <a class="brand" href="#main" aria-label="Kenta home"
+          >~/Kenta<span class="brand-dot">.</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"> </span> Software
+            developer · Bangkok, Thailand</p
+          >
+          <h1 id="hero-title"
+            >Hi, I’m Kenta.<br />I build software<br />
+            <span>and keep learning.</span>
+          </h1>
+          <p class="intro"
+            >I’m an indie software developer. I turn ideas from music, everyday
+            life and my interest in AI into projects I can use and improve.</p
+          >
+          <div class="actions">
+            <a class="button primary" href="#projects"
+              >Explore my projects <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="button secondary"
+              href="https://github.com/IntouchKtakizawa"
+              >GitHub ↗</a
+            >
+          </div>
+          <p class="hero-note"
+            >Looking for job shadowing or work experience with a development
+            team.</p
+          >
+        </div>
+        <aside class="hero-aside" aria-label="Current focus">
+          <p class="mono">~/kenta/current-focus</p>
+          <div class="focus-item">
+            <span>01 / SOFTWARE</span>
+            <p>Web and mobile apps<br />built around real interests.</p>
+          </div>
+          <div class="focus-item">
+            <span>02 / AI</span>
+            <p>Tool calling, local models<br />and AI-assisted development.</p>
+          </div>
+          <div class="focus-item">
+            <span>03 / LEARNING</span>
+            <p>How a professional team<br />builds, tests and ships.</p>
+          </div>
+          <p class="aside-footer"
+            >Intouch Kenta Takizawa<br />Software developer · Bangkok</p
+          >
+        </aside>
+      </section>
+      <section id="projects" class="section wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 / Selected work</p>
+            <h2>Projects I’m building.</h2>
+          </div>
+          <p
+            >Personal projects and experiments.<br />Source code and setup
+            details are on GitHub.</p
+          >
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="mono">01</span>
+              <span class="project-kind">Personal project</span>
+            </div>
+            <h3>StageWrite Studio</h3>
+            <p class="project-tagline"
+              >Music tools for ideas I want to develop myself.</p
+            >
+            <p
+              >A browser songwriting workspace with editable chord progressions,
+              instrument views, playback and MIDI / MusicXML export. The current
+              engine uses deterministic music-theory rules and Web Audio, with
+              projects saved locally.</p
+            >
+            <p class="stack">JavaScript · Web Audio · localStorage</p>
+            <div class="project-links">
+              <a
+                href="https://github.com/IntouchKtakizawa/stagewrite-ai"
+                aria-label="StageWrite Studio source on GitHub"
+                >Source ↗</a
+              >
+              <a
+                href="https://intouchktakizawa.github.io/stagewrite-ai/"
+                aria-label="Open StageWrite Studio"
+                >Open project ↗</a
+              >
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="mono">02</span>
+              <span class="project-kind">Personal project</span>
+            </div>
+            <h3>KineticForm</h3>
+            <p class="project-tagline"
+              >A workout planner built around the session.</p
+            >
+            <p
+              >A mobile-first app for planning workouts, logging sets and
+              tracking progress. Uses React Native, Expo and TypeScript with
+              device-local persistence and optional Google Calendar
+              scheduling.</p
+            >
+            <p class="stack">React Native · Expo · TypeScript</p>
+            <div class="project-links">
+              <a
+                href="https://github.com/IntouchKtakizawa/KineticForm"
+                aria-label="KineticForm source on GitHub"
+                >Source ↗</a
+              >
+              <a
+                href="https://intouchktakizawa.github.io/KineticForm/"
+                aria-label="Open KineticForm"
+                >Open project ↗</a
+              >
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="mono">03</span>
+              <span class="project-kind">Personal project</span>
+            </div>
+            <h3>JARVIS</h3>
+            <p class="project-tagline">My personal AI assistant experiment.</p>
+            <p
+              >A browser interface backed by a local Node.js server, with model
+              tool calling, saved conversations, notes and voice features. The
+              public interface needs the local backend; model inference can use
+              a connected cloud provider or Ollama.</p
+            >
+            <p class="stack">JavaScript · Node.js · AI tool calling</p>
+            <div class="project-links">
+              <a
+                href="https://github.com/IntouchKtakizawa/jarvis-local-assistant"
+                aria-label="JARVIS source on GitHub"
+                >Source ↗</a
+              >
+              <span class="setup-note">Local setup required</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="mono">04</span>
+              <span class="project-kind">Personal project</span>
+            </div>
+            <h3>DebateAI</h3>
+            <p class="project-tagline"
+              >Exploring how AI can help develop an argument.</p
+            >
+            <p
+              >A debate workspace with timed speech drafts, round history and
+              structured model responses. Built with Next.js and TypeScript,
+              with Ollama and a local provider bridge. The public sample is
+              prewritten; live AI needs a model connection.</p
+            >
+            <p class="stack">Next.js · TypeScript · Zod · Ollama</p>
+            <div class="project-links">
+              <a
+                href="https://github.com/IntouchKtakizawa/DebateAI"
+                aria-label="DebateAI source on GitHub"
+                >Source ↗</a
+              >
+              <a
+                href="https://intouchktakizawa.github.io/DebateAI/"
+                aria-label="Open DebateAI"
+                >Open project ↗</a
+              >
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="mono">05</span>
+              <span class="project-kind">Personal project</span>
+            </div>
+            <h3>Little World / AI Town</h3>
+            <p class="project-tagline"
+              >A sandbox for people, places and simulation rules.</p
+            >
+            <p
+              >A JavaScript and Canvas world with resident routines, needs,
+              relationships and saved state, extended with city-building and map
+              systems. Behavior runs locally using simulation rules; this
+              version does not call a language model.</p
+            >
+            <p class="stack">JavaScript · Canvas · simulation · local saves</p>
+            <div class="project-links">
+              <a
+                href="https://github.com/IntouchKtakizawa/little-world-ai-town"
+                aria-label="Little World / AI Town source on GitHub"
+                >Source ↗</a
+              >
+              <a
+                href="https://intouchktakizawa.github.io/little-world-ai-town/"
+                aria-label="Open Little World / AI Town"
+                >Open project ↗</a
+              >
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-top">
+              <span class="mono">06</span>
+              <span class="project-kind">Personal project</span>
+            </div>
+            <h3>Midpoint</h3>
+            <p class="project-tagline"
+              >Finding a meeting place that works for everyone.</p
+            >
+            <p
+              >A web project that explores fair meeting points using
+              OpenStreetMap and OSRM travel-time routing. It grew out of the
+              everyday problem of choosing somewhere convenient for a group.</p
+            >
+            <p class="stack">Web development · OpenStreetMap · OSRM</p>
+            <div class="project-links">
+              <a
+                href="https://github.com/IntouchKtakizawa/Midpoint"
+                aria-label="Midpoint source on GitHub"
+                >Source ↗</a
+              >
+              <a
+                href="https://midpointopensource.netlify.app/"
+                aria-label="Open Midpoint"
+                >Open project ↗</a
+              >
+            </div>
+          </article>
+        </div>
+        <p class="project-footnote"
+          >StageWrite Studio is in the <code>stagewrite-ai</code> repository.
+          Project names containing “AI” do not always mean they use a language
+          model.</p
+        >
+        <a
+          class="text-link"
+          href="https://github.com/IntouchKtakizawa?tab=repositories"
+          >More work on GitHub ↗</a
+        >
+      </section>
+      <section id="about" class="section wrap about-layout">
+        <div>
+          <p class="eyebrow">02 / About me</p>
+          <h2>I like understanding<br />how the pieces connect.</h2>
+        </div>
+        <div class="about-copy">
+          <p
+            >Software gives me a way to try an idea, see where it breaks and
+            work on it again.</p
+          >
+          <p
+            >I use AI tools such as ChatGPT, Claude and Gemini for research,
+            debugging and iterating on projects. AI-assisted development is part
+            of how I work, and I’m still building my understanding of the code
+            and the decisions behind it.</p
+          >
+          <p
+            >Music and theatre are part of that too. I play guitar, bass and
+            drums, and my interest in writing music led to StageWrite. Working
+            on theatre tech made me want to understand the whole system, beyond
+            my own station.</p
+          >
+        </div>
+      </section>
+      <section id="skills" class="section wrap">
+        <p class="eyebrow">03 / Tools and skills</p>
+        <h2>What I’m working with.</h2>
+        <div class="skills-grid">
+          <div>
+            <h3>Web and mobile</h3>
+            <p
+              >HTML, CSS, JavaScript, TypeScript<br />React Native, Expo,
+              Next.js</p
+            >
+          </div>
+          <div>
+            <h3>Systems and integrations</h3>
+            <p
+              >Node.js, GitHub, API integration<br />Web Audio, Canvas, browser
+              storage</p
+            >
+          </div>
+          <div>
+            <h3>AI and learning</h3>
+            <p
+              >AI-assisted development, model tool calling<br />Ollama
+              experiments, Python basics</p
+            >
+          </div>
+        </div>
+        <p class="muted"
+          >These are technologies used in my projects, rather than a claim of
+          professional-level expertise in each.</p
+        >
+      </section>
+      <section id="experience" class="section wrap">
+        <p class="eyebrow">04 / Experience</p>
+        <h2>Building and working with others.</h2>
+        <div class="experience-list">
+          <article>
+            <div>
+              <h3>Independent software projects</h3>
+              <p class="muted">Personal development</p>
+            </div>
+            <p
+              >Developing web and mobile projects with AI assistance, working
+              through interface changes, debugging and integrations. My GitHub
+              repositories show the implementations and their current
+              limitations.</p
+            >
+          </article>
+          <article>
+            <div>
+              <h3>Taxi-company website</h3>
+              <p class="muted">Website contribution</p>
+            </div>
+            <p
+              >Helped with a website for a taxi company, alongside my own
+              software projects.</p
+            >
+          </article>
+        </div>
+      </section>
+      <section id="contact" class="contact-section">
+        <div class="wrap contact-inner">
+          <div>
+            <p class="eyebrow">05 / Get in touch</p>
+            <h2>I’d like to learn<br />from a development team.</h2>
+            <p
+              >I’m interested in software and AI, and looking for a chance to
+              observe how a team works and contribute where I can.</p
+            >
+            <a class="contact-email" href="mailto:intouch.k.takizawa@gmail.com"
+              >intouch.k.takizawa@gmail.com ↗</a
+            >
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/IntouchKtakizawa"
+              >GitHub <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap footer">
+      <span>© <span id="year">2026</span> Intouch Kenta Takizawa</span>
+      <span>Bangkok · Updated November 2026</span>
+    </footer>
+  </body>
 </html>
