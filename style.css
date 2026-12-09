@@ -230,6 +230,10 @@ strong {
   top: var(--space-3);
 }
 
+.skip-link:hover {
+  color: var(--accent-ink);
+}
+
 .wrap {
   width: 100%;
   max-width: var(--wrap);
@@ -1043,9 +1047,9 @@ strong {
 .honesty {
   font-size: 0.95rem;
   padding: var(--space-3) var(--space-4);
-  border-left: 3px solid var(--amber);
+  border: 1px solid color-mix(in srgb, var(--amber) 45%, transparent);
   background: var(--amber-wash);
-  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  border-radius: var(--radius-s);
   color: var(--text) !important;
 }
 
@@ -2163,7 +2167,7 @@ strong {
 
 .game-hint {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   color: var(--term-dim);
   text-align: right;
 }

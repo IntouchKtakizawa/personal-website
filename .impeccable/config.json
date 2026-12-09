@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T12:02:56.115Z",
+        "reason": "Agent: 'Cue NN · section' labels are the site's lighting-cue-sheet numbering motif, used on every section, not a generated kicker"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-09T12:02:56.139Z",
+        "reason": "Agent: .credential top border colour encodes certificate/completed/in-progress/study, paired with a text label and legend"
+      }
+    ]
+  }
+}
