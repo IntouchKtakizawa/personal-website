@@ -1,0 +1,14 @@
+{
+  "name": "kenta-personal-website",
+  "private": true,
+  "description": "Kenta Takizawa's personal portfolio. Static HTML/CSS/JS; no runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "check": "node scripts/render.mjs --check",
+    "serve": "python3 -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

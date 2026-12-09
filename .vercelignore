@@ -1,0 +1,9 @@
+# Build-time and documentation files that should not be served publicly.
+docs/
+scripts/
+data/
+package.json
+README.md
+.vscode/
+.prettierrc.json
+.prettierignore

@@ -1,50 +1,180 @@
-document.getElementById("year").textContent = new Date().getFullYear();
+// Progressive enhancement only: every piece of content is in the HTML and
+// readable without this file.
 
-const roles = [
-  "Theatre Tech Director",
-  "Guitarist / Drummer",
-  "Music Producer",
-  "Aspiring Biomedical & Aerospace Engineer",
-  "Filmmaker",
-];
+const root = document.documentElement;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const typedEl = document.getElementById("typed");
-let roleIndex = 0;
-let charIndex = 0;
-let deleting = false;
+document.getElementById("year").textContent = String(new Date().getFullYear());
 
-function tick() {
-  const current = roles[roleIndex];
+/* ------------------------------------------------------------ theme */
 
-  if (!deleting) {
-    charIndex++;
-    typedEl.textContent = current.slice(0, charIndex);
-    if (charIndex === current.length) {
-      deleting = true;
-      setTimeout(tick, 1400);
-      return;
+(() => {
+  const button = document.querySelector(".theme-toggle");
+  if (!button) return;
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)");
+  const current = () => root.dataset.theme || (systemLight.matches ? "light" : "dark");
+
+  const sync = () => {
+    const next = current() === "dark" ? "light" : "dark";
+    button.setAttribute("aria-label", `Switch to ${next} theme`);
+  };
+
+  button.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch (e) {
+      /* private mode: theme still switches for this visit */
     }
-  } else {
-    charIndex--;
-    typedEl.textContent = current.slice(0, charIndex);
-    if (charIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
+    sync();
+  });
+  systemLight.addEventListener("change", sync);
+  sync();
+})();
+
+/* ------------------------------------------------------------ mobile nav */
+
+(() => {
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.getElementById("nav-links");
+  if (!toggle || !links) return;
+
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    links.classList.toggle("is-open", open);
+  };
+
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  links.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
     }
-  }
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".site-nav")) setOpen(false);
+  });
+})();
 
-  setTimeout(tick, deleting ? 35 : 60);
-}
+/* ------------------------------------------------------------ active section in nav */
 
-tick();
+(() => {
+  const navLinks = [...document.querySelectorAll(".nav-links a")];
+  const sections = navLinks
+    .map((a) => document.querySelector(a.getAttribute("href")))
+    .filter(Boolean);
+  if (!("IntersectionObserver" in window) || !sections.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((a) => {
+          if (a.getAttribute("href") === id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      }
+    },
+    { rootMargin: "-45% 0px -50% 0px" },
+  );
+  sections.forEach((s) => observer.observe(s));
+})();
+
+/* ------------------------------------------------------------ terminal typing (restored) */
+
+(() => {
+  const el = document.getElementById("typed");
+  const data = document.getElementById("roles-data");
+  if (!el || !data) return;
+  const roles = JSON.parse(data.textContent);
+  if (reduceMotion.matches || roles.length < 2) return;
+
+  let role = 0;
+  let chars = roles[0].length;
+  let deleting = true;
+
+  const tick = () => {
+    const text = roles[role];
+    if (deleting) {
+      chars -= 1;
+      if (chars <= 0) {
+        deleting = false;
+        role = (role + 1) % roles.length;
+      }
+    } else {
+      chars += 1;
+      if (chars >= roles[role].length) {
+        deleting = true;
+        el.textContent = roles[role];
+        setTimeout(tick, 1800);
+        return;
+      }
+    }
+    el.textContent = (deleting ? text : roles[role]).slice(0, Math.max(chars, 0));
+    setTimeout(tick, deleting ? 32 : 62);
+  };
+
+  setTimeout(tick, 2200);
+})();
+
+/* ------------------------------------------------------------ story toggles (restored) */
 
 document.querySelectorAll(".story-toggle").forEach((button) => {
-  const content = button.nextElementSibling;
+  const content = document.getElementById(button.getAttribute("aria-controls"));
+  if (!content) return;
   button.addEventListener("click", () => {
-    const isOpen = content.classList.toggle("is-open");
-    button.setAttribute("aria-expanded", String(isOpen));
+    const open = content.classList.toggle("is-open");
+    button.setAttribute("aria-expanded", String(open));
   });
 });
+
+/* ------------------------------------------------------------ project filters */
+
+(() => {
+  const buttons = [...document.querySelectorAll(".filter")];
+  const projects = [...document.querySelectorAll(".project[data-categories]")];
+  const status = document.getElementById("filter-status");
+  const empty = document.getElementById("filter-empty");
+  const moreHeading = document.getElementById("more-projects");
+  if (!buttons.length || !projects.length) return;
+
+  const apply = (filter, announce = true) => {
+    let shown = 0;
+    for (const card of projects) {
+      const match = filter === "all" || card.dataset.categories.split(" ").includes(filter);
+      card.hidden = !match;
+      if (match) shown += 1;
+    }
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+
+    const compactShown = projects.some((p) => !p.hidden && p.classList.contains("project--compact"));
+    if (moreHeading) moreHeading.hidden = !compactShown;
+    if (empty) empty.hidden = shown > 0;
+
+    if (!announce) return;
+    const label = buttons.find((b) => b.dataset.filter === filter)?.textContent ?? "";
+    status.textContent =
+      filter === "all"
+        ? `Showing all ${shown} projects`
+        : `Showing ${shown} ${shown === 1 ? "project" : "projects"} in ${label}`;
+  };
+
+  buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter)));
+  document.querySelectorAll("[data-filter]:not(.filter)").forEach((b) =>
+    b.addEventListener("click", () => {
+      apply("all");
+      buttons[0].focus();
+    }),
+  );
+  apply("all", false);
+})();
+
+/* ------------------------------------------------------------ Kenta's little game (restored) */
 
 (() => {
   const canvas = document.getElementById("snake-canvas");
@@ -57,25 +187,33 @@ document.querySelectorAll(".story-toggle").forEach((button) => {
   const scoreEl = document.getElementById("snake-score");
   const bestEl = document.getElementById("snake-best");
   const startBtn = document.getElementById("snake-start");
+  const toggleBtn = document.getElementById("game-toggle");
+  const panel = document.getElementById("game-panel");
+  const closeBtn = document.getElementById("game-close");
+
+  const colors = { bg: "#0d100e", grid: "#141a16", snake: "#74d9a1", body: "rgba(116, 217, 161, 0.6)", food: "#f2ad52", text: "#d3e6da" };
 
   let snake = [];
   let dir = { x: 1, y: 0 };
   let nextDir = dir;
   let food = { x: 0, y: 0 };
   let score = 0;
-  let best = Number(localStorage.getItem("snake-best") || 0);
+  let best = 0;
   let loopId = null;
   let running = false;
+  let paused = false;
 
-  bestEl.textContent = best;
+  try {
+    best = Number(localStorage.getItem("snake-best") || 0);
+  } catch (e) {
+    best = 0;
+  }
+  bestEl.textContent = String(best);
 
   function placeFood() {
     let pos;
     do {
-      pos = {
-        x: Math.floor(Math.random() * cols),
-        y: Math.floor(Math.random() * rows),
-      };
+      pos = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
     } while (snake.some((s) => s.x === pos.x && s.y === pos.y));
     food = pos;
   }
@@ -89,67 +227,68 @@ document.querySelectorAll(".story-toggle").forEach((button) => {
     dir = { x: 1, y: 0 };
     nextDir = dir;
     score = 0;
-    scoreEl.textContent = score;
+    scoreEl.textContent = "0";
     placeFood();
   }
 
   function draw() {
-    ctx.fillStyle = "#10151f";
+    ctx.fillStyle = colors.bg;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.fillStyle = "#ffbd2e";
-    ctx.fillRect(food.x * cell + 2, food.y * cell + 2, cell - 4, cell - 4);
-
+    ctx.fillStyle = colors.food;
+    ctx.fillRect(food.x * cell + 3, food.y * cell + 3, cell - 6, cell - 6);
     snake.forEach((seg, i) => {
-      ctx.fillStyle = i === 0 ? "#00ff9d" : "rgba(0, 255, 157, 0.6)";
+      ctx.fillStyle = i === 0 ? colors.snake : colors.body;
       ctx.fillRect(seg.x * cell + 1, seg.y * cell + 1, cell - 2, cell - 2);
     });
   }
 
   function showMessage(text) {
-    ctx.fillStyle = "rgba(10, 14, 20, 0.85)";
+    ctx.fillStyle = "rgba(13, 16, 14, 0.86)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#f0f3f6";
-    ctx.font = "16px monospace";
+    ctx.fillStyle = colors.text;
+    ctx.font = "14px ui-monospace, Menlo, monospace";
     ctx.textAlign = "center";
     ctx.fillText(text, canvas.width / 2, canvas.height / 2);
   }
 
-  function gameOver() {
+  function stop() {
     running = false;
+    paused = false;
     clearInterval(loopId);
-    if (score > best) {
-      best = score;
-      localStorage.setItem("snake-best", String(best));
-      bestEl.textContent = best;
-    }
-    showMessage("Game Over — press Start");
-    startBtn.textContent = "Restart";
   }
 
-  function tick() {
+  function gameOver() {
+    stop();
+    if (score > best) {
+      best = score;
+      bestEl.textContent = String(best);
+      try {
+        localStorage.setItem("snake-best", String(best));
+      } catch (e) {
+        /* ignore */
+      }
+    }
+    showMessage(`Game over · ${score} points`);
+    startBtn.textContent = "Play again";
+  }
+
+  function step() {
     dir = nextDir;
     const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-    const hitsWall =
-      head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows;
+    const hitsWall = head.x < 0 || head.x >= cols || head.y < 0 || head.y >= rows;
     const hitsSelf = snake.some((s) => s.x === head.x && s.y === head.y);
-
     if (hitsWall || hitsSelf) {
       gameOver();
       return;
     }
-
     snake.unshift(head);
-
     if (head.x === food.x && head.y === food.y) {
       score += 10;
-      scoreEl.textContent = score;
+      scoreEl.textContent = String(score);
       placeFood();
     } else {
       snake.pop();
     }
-
     draw();
   }
 
@@ -157,13 +296,26 @@ document.querySelectorAll(".story-toggle").forEach((button) => {
     resetState();
     draw();
     running = true;
+    paused = false;
     startBtn.textContent = "Restart";
     clearInterval(loopId);
-    loopId = setInterval(tick, 120);
+    loopId = setInterval(step, 120);
+  }
+
+  function togglePause() {
+    if (!running) return;
+    paused = !paused;
+    if (paused) {
+      clearInterval(loopId);
+      showMessage("Paused · press Space");
+    } else {
+      draw();
+      loopId = setInterval(step, 120);
+    }
   }
 
   function setDirection(x, y) {
-    if (!running) return;
+    if (!running || paused) return;
     if (x === -dir.x && y === -dir.y) return;
     nextDir = { x, y };
   }
@@ -180,7 +332,17 @@ document.querySelectorAll(".story-toggle").forEach((button) => {
   };
 
   document.addEventListener("keydown", (e) => {
+    if (panel.hidden) return;
+    if (e.key === "Escape") {
+      closePanel();
+      return;
+    }
     if (!running) return;
+    if (e.key === " ") {
+      e.preventDefault();
+      togglePause();
+      return;
+    }
     const mapped = keyMap[e.key.length === 1 ? e.key.toLowerCase() : e.key];
     if (mapped) {
       e.preventDefault();
@@ -188,43 +350,30 @@ document.querySelectorAll(".story-toggle").forEach((button) => {
     }
   });
 
+  const dirMap = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   document.querySelectorAll(".game-btn").forEach((btn) => {
-    const dirMap = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-    btn.addEventListener("click", () => {
-      const [x, y] = dirMap[btn.dataset.dir];
-      setDirection(x, y);
-    });
+    btn.addEventListener("click", () => setDirection(...dirMap[btn.dataset.dir]));
   });
 
   startBtn.addEventListener("click", startGame);
 
-  resetState();
-  draw();
-  showMessage("Press Start to play");
-
-  const toggleBtn = document.getElementById("game-toggle");
-  const panel = document.getElementById("game-panel");
-  const closeBtn = document.getElementById("game-close");
+  function openPanel() {
+    panel.hidden = false;
+    toggleBtn.setAttribute("aria-expanded", "true");
+    resetState();
+    draw();
+    showMessage("Press Start to play");
+    startBtn.textContent = "Start game";
+    startBtn.focus();
+  }
 
   function closePanel() {
     panel.hidden = true;
     toggleBtn.setAttribute("aria-expanded", "false");
-    running = false;
-    clearInterval(loopId);
+    stop();
+    toggleBtn.focus();
   }
 
-  function openPanel() {
-    panel.hidden = false;
-    toggleBtn.setAttribute("aria-expanded", "true");
-  }
-
-  toggleBtn.addEventListener("click", () => {
-    if (panel.hidden) {
-      openPanel();
-    } else {
-      closePanel();
-    }
-  });
-
+  toggleBtn.addEventListener("click", () => (panel.hidden ? openPanel() : closePanel()));
   closeBtn.addEventListener("click", closePanel);
 })();

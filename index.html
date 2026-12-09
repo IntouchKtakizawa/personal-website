@@ -1,837 +1,942 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kenta Takizawa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kenta Takizawa — Student, Developer &amp; Creative Technologist</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Kenta Takizawa, a student developer and creative technologist based in Bangkok, exploring software engineering, artificial intelligence, education, music and theatre production."
+    />
+    <link rel="canonical" href="https://kentalabs.vercel.app/" />
+    <meta name="author" content="Kenta Takizawa" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Kenta Takizawa" />
+    <meta property="og:title" content="Kenta Takizawa — Student, Developer &amp; Creative Technologist" />
+    <meta
+      property="og:description"
+      content="Student developer in Bangkok. Software, DevFoundy, theatre tech, music and chess."
+    />
+    <meta property="og:url" content="https://kentalabs.vercel.app/" />
+    <meta property="og:image" content="https://kentalabs.vercel.app/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kenta Takizawa — Student. Developer. Musician. Technical creative." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kenta Takizawa — Student, Developer &amp; Creative Technologist" />
+    <meta
+      name="twitter:description"
+      content="Student developer in Bangkok. Software, DevFoundy, theatre tech, music and chess."
+    />
+    <meta name="twitter:image" content="https://kentalabs.vercel.app/images/og.jpg" />
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+
+    <script>
+      // Runs before paint so the saved theme never flashes.
+      document.documentElement.classList.replace("no-js", "js");
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css" />
+    <!-- render:jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kenta Takizawa","alternateName":"Intouch Kenta Takizawa","url":"https://kentalabs.vercel.app/","image":"https://kentalabs.vercel.app/images/og.jpg","jobTitle":"Student developer","homeLocation":{"@type":"Place","name":"Bangkok, Thailand"},"sameAs":["https://github.com/IntouchKtakizawa","https://devfoundy.github.io/DevFoundy/"],"knowsAbout":["Software engineering","Artificial intelligence","Web development","Game development","Theatre technical production","Music composition","Chess"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kenta Takizawa","url":"https://kentalabs.vercel.app/"}</script><!-- /render:jsonld -->
   </head>
   <body>
-    <div class="bg-grid"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="nav">
-      <div class="nav-inner">
-        <span class="logo">~/Kenta</span>
-        <nav class="nav-links">
-          <a href="#about">about</a>
-          <a href="#skills">skills</a>
-          <a href="#projects">projects</a>
-          <a href="#experience">experience</a>
-          <a href="#achievements">achievements</a>
-          <a href="#music">music</a>
-          <a href="#chess">chess</a>
-          <a href="#contact">contact</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href="#top" aria-label="Kenta Takizawa, back to top"
+          ><span class="logo-prompt" aria-hidden="true">~/</span>kenta</a
+        >
+        <nav class="site-nav" aria-label="Main">
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+            <span class="nav-toggle-label">Menu</span>
+          </button>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#devfoundy">DevFoundy</a></li>
+            <li><a href="#work">Projects</a></li>
+            <li><a href="#theatre">Theatre</a></li>
+            <li><a href="#music">Music</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+          </svg>
+        </button>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="terminal-window">
-          <div class="terminal-titlebar">
-            <span class="terminal-dot dot-red"></span>
-            <span class="terminal-dot dot-yellow"></span>
-            <span class="terminal-dot dot-green"></span>
-            <span class="terminal-title">visitor@kenta-site &mdash; zsh</span>
-          </div>
-          <div class="terminal-body">
-            <p class="prompt">visitor@kenta-site:~$ whoami</p>
-            <h1>Intouch Kenta Takizawa</h1>
-            <p class="role">
-              <span id="typed"></span><span class="cursor">_</span>
+    <main id="main">
+      <!-- ============================== HERO ============================== -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Bangkok · Year 10 student · Founder of DevFoundy</p>
+            <h1 id="hero-title">Hi, I’m Kenta Takizawa.</h1>
+            <p class="hero-sub">Student. Developer. Musician. Technical creative.</p>
+            <p class="hero-intro">
+              I’m a student in Bangkok working where technology, creativity and
+              education meet. I build software, run DevFoundy, lead the technical
+              side of school theatre and write music. Most of what I know, I
+              learned by making something.
             </p>
-            <p class="location">Software, music, and theatre production</p>
+            <div class="hero-actions">
+              <a class="btn" href="#work">Explore my work</a>
+              <a class="btn btn--ghost" href="#about">About me</a>
+            </div>
+            <p class="hero-links">
+              <a href="https://github.com/IntouchKtakizawa" target="_blank" rel="noopener noreferrer"
+                >GitHub<span class="ext" aria-hidden="true">↗</span
+                ><span class="sr-only"> (opens in a new tab)</span></a
+              >
+              <a href="https://devfoundy.github.io/DevFoundy/" target="_blank" rel="noopener noreferrer"
+                >DevFoundy<span class="ext" aria-hidden="true">↗</span
+                ><span class="sr-only"> (opens in a new tab)</span></a
+              >
+            </p>
+          </div>
+
+          <figure class="terminal" aria-label="A terminal introducing Kenta">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="dot dot--r"></span><span class="dot dot--y"></span
+              ><span class="dot dot--g"></span>
+              <span class="terminal-title">visitor@kenta — zsh</span>
+            </div>
+            <div class="terminal-body">
+              <p><span class="prompt">visitor@kenta:~$</span> whoami</p>
+              <p class="terminal-out">
+                kenta — <span class="typed" id="typed">student developer</span
+                ><span class="cursor" aria-hidden="true">_</span>
+              </p>
+              <p><span class="prompt">visitor@kenta:~$</span> ls ~/kenta</p>
+              <p class="terminal-out terminal-ls">
+                <a href="#work">code/</a> <a href="#devfoundy">devfoundy/</a>
+                <a href="#theatre">theatre/</a> <a href="#music">music/</a>
+                <a href="#beyond">chess/</a>
+              </p>
+              <p><span class="prompt">visitor@kenta:~$</span> cat now.txt</p>
+              <p class="terminal-out">Tech Director, The Clique · building Frontlines · recording a song</p>
+              <p><span class="prompt">visitor@kenta:~$</span> <span class="cursor" aria-hidden="true">_</span></p>
+            </div>
+          </figure>
+          <!-- render:roles --><script type="application/json" id="roles-data">["student developer","founder of DevFoundy","theatre tech director","guitarist & drummer","songwriter","chess player","still learning"]</script><!-- /render:roles -->
+        </div>
+      </section>
+
+      <!-- ============================== ABOUT ============================== -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 01</span> About</p>
+          <div class="about-grid">
+            <div class="about-text">
+              <h2 id="about-title" class="section-title">I learn by building things.</h2>
+              <p class="lede">
+                I’m Intouch Kenta Takizawa, Kenta to almost everyone: a Year 10
+                IGCSE student in Bangkok, half Thai and half Japanese, and
+                interested in more things than I have time for.
+              </p>
+              <p>
+                Software engineering is the career I’m working towards. What
+                keeps it interesting is everything around it. A chord
+                progression, a lighting cue and a revision app are all systems,
+                and I understand each one best once I’ve tried to build it. That’s
+                why my projects jump between music tools, study apps, a strategy
+                game and theatre experiments.
+              </p>
+              <p>
+                I use AI heavily, often with several coding agents working on a
+                project at once. That doesn’t make the work automatic. I set the
+                goals, make the product and design decisions, review what the
+                agents produce, test it and fix what’s wrong. I’m open about it
+                because it’s how a lot of software is now built, and because you
+                should know what I actually did.
+              </p>
+              <p>
+                I’m still learning, and this site is a record of where I am now
+                rather than a finished version of me.
+              </p>
+            </div>
+
+            <aside class="about-aside" aria-label="How I work and quick facts">
+              <ol class="principles">
+                <li>
+                  <h3>Build it to understand it</h3>
+                  <p>Theory clicks for me once I’ve had to make it work.</p>
+                </li>
+                <li>
+                  <h3>Useful over impressive</h3>
+                  <p>
+                    I care whether something is understandable and enjoyable to
+                    use, not just whether it runs.
+                  </p>
+                </li>
+                <li>
+                  <h3>Own the output</h3>
+                  <p>
+                    AI makes me faster. Testing, judgement and accountability are
+                    still my job.
+                  </p>
+                </li>
+              </ol>
+              <dl class="facts facts--about">
+                <div><dt>Based in</dt><dd>Bangkok, Thailand</dd></div>
+                <div><dt>Studying</dt><dd>Year 10, IGCSE</dd></div>
+                <div><dt>Building</dt><dd><a href="#devfoundy">DevFoundy</a></dd></div>
+                <div><dt>Backstage</dt><dd><a href="#theatre">Tech Director, The Clique</a></dd></div>
+                <div><dt>Playing</dt><dd><a href="#music">Guitar, drums, bass</a></dd></div>
+                <div><dt>Aiming for</dt><dd>Software engineering</dd></div>
+              </dl>
+            </aside>
           </div>
         </div>
       </section>
 
-      <section id="about" class="section">
-        <h2>
-          <span class="tag">01</span
-          ><span class="cmd">Cat <span class="cmd-target">About.md</span></span>
-        </h2>
-        <div class="card">
-          <p>
-            Kenta Takizawa builds software and enjoys engineering, music, and theatre production.
-          </p>
-          <p>
-            He currently serves as <strong>Tech Director</strong> for his
-            school's theatre program, leading production for
-            <em>The Clique (inspired by Mean Girls)</em> after previous roles as
-            <strong>Projection Technician</strong> (<em>Aladdin</em>) and
-            <strong>House Usher</strong> (<em>Hakuna Matata</em>).
-          </p>
-          <p>
-            A multi-instrumentalist who plays guitar and drums, Kenta also likes
-            to freestyle in his spare time. He also enjoys playing chess and
-            used to compete. He's building toward a future in
-            <strong>biomedical and aerospace engineering</strong>, with
-            interests spanning coding and filmmaking. He is half Thai, half
-            Japanese.
+      <!-- ============================== WORK ============================== -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 02</span> Projects</p>
+          <div class="section-head">
+            <h2 id="work-title" class="section-title">Things I’ve built</h2>
+            <p class="section-intro">
+              Most of these are live and free to use. Each one says what works
+              today and what doesn’t yet, and whether an “AI” in the name
+              really means a language model.
+            </p>
+          </div>
+
+
+
+          <!-- render:filters --><div class="filters" role="group" aria-label="Filter projects by category"><button type="button" class="filter" data-filter="all" aria-pressed="true">All</button><button type="button" class="filter" data-filter="ai" aria-pressed="false">AI</button><button type="button" class="filter" data-filter="productivity" aria-pressed="false">Productivity</button><button type="button" class="filter" data-filter="education" aria-pressed="false">Education</button><button type="button" class="filter" data-filter="music" aria-pressed="false">Music tech</button><button type="button" class="filter" data-filter="games" aria-pressed="false">Game dev</button><button type="button" class="filter" data-filter="creative" aria-pressed="false">Creative tech</button><button type="button" class="filter" data-filter="experimental" aria-pressed="false">Experimental</button></div>
+<p class="filter-status" id="filter-status" role="status" aria-live="polite"></p><!-- /render:filters -->
+          <!-- render:flagship --><article class="project project--flagship flagship" id="project-stagewrite" data-categories="music creative" aria-labelledby="flagship-title">
+  <figure class="project-media"><img src="images/projects/stagewrite.webp" alt="StageWrite Studio's Write screen: a four-chord verse in C major with a play button and tempo control" width="1280" height="800" loading="lazy" decoding="async" /></figure>
+  <div class="flagship-body">
+    <div class="flagship-main">
+      <div class="project-meta"><span class="kicker">Flagship project</span><span class="status status--live">Live · version 2 in active development</span></div>
+      <h3 id="flagship-title" class="flagship-title">StageWrite Studio <span class="aka">formerly StageWrite AI</span></h3>
+      <p class="lede">A songwriting studio for musicians who want help developing their own ideas, not a machine that writes the song for them.</p>
+      <p>Pick a genre and mood, generate a chord progression, then tap any chord to hear it, swap it or lock it. StageWrite builds a backing band around your chords (piano, guitar tones, ukulele, bass and drums), shows guitar, ukulele and piano diagrams, suggests alternatives such as borrowed chords and tritone substitutions, and exports MIDI, MusicXML or chord charts.</p>
+      <ul class="check-list"><li>Mobile-first rewrite (StageWrite 2) in React and TypeScript: bottom tab bar, floating transport, big touch targets</li><li>Installs on iPhone and Android from the browser and works offline after the first visit</li><li>Chord shapes are computed for any chord, with alternate fingerings</li><li>Songs with multiple sections, repeats, transposition and full undo/redo</li></ul>
+    </div>
+    <div class="flagship-side">
+      <p class="honesty"><strong>Honest label:</strong> Despite the original name, StageWrite does not use a language model. Its suggestions come from music-theory rules running on your device.</p>
+      <dl class="facts"><div><dt>My role</dt><dd>My longest-running project: hundreds of hours across several versions. I decide what it should do and how it should feel, design the interface, make the music-theory calls, and test every change on my phone and laptop. Much of the code is written with AI coding agents that I direct, review and correct.</dd></div><div><dt>What I learned</dt><dd>Rewriting version 1.6 from scratch taught me that architecture decisions matter more as a project grows, and that designing for a phone first changes almost every interface decision.</dd></div></dl>
+      <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Web Audio</li><li>PWA</li><li>Vitest</li></ul>
+      <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/stagewrite-ai/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/stagewrite-ai" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+    </div>
+  </div>
+</article><!-- /render:flagship -->
+          <!-- render:projects --><div class="project-grid" id="project-grid">
+<article class="project project--feature" id="project-frontlines" data-categories="games creative">
+  <figure class="project-media"><img src="images/projects/frontlines.webp" alt="Frontlines key art: an armoured commander with a blue banner on a fortress wall above a valley of castles" width="1280" height="800" loading="lazy" decoding="async" /></figure>
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--building">Playable · in active development</span><span class="project-cats">Game dev · Creative tech</span></div>
+    <h3 class="project-title">Frontlines</h3>
+    <p class="project-summary">A browser-based 3D real-time strategy game: capture fortresses, manage an economy and command units across campaigns, story chapters and training scenarios.</p>
+    
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-1"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> More about this project</button>
+<div class="story-content" id="story-1"><div class="story-inner"><p>Built with Three.js and a React HUD. It includes an interactive tutorial, a story campaign, field operations, skirmish modes and a training ground. Recent work has moved away from adding features and towards whether the game is actually fun: strategic depth, variety and decisions that matter.</p><dl class="facts"><div><dt>My role</dt><dd>Game and level design, narrative, balancing, playtesting and UX. I run structured playtests and audits, then direct AI coding agents through each overhaul and review the results.</dd></div><div><dt>What I learned</dt><dd>A long feature list doesn't make a game fun. Playtesting with clear questions changed what I build next.</dd></div></dl></div></div>
+    <ul class="stack"><li>TypeScript</li><li>Three.js</li><li>React</li><li>Vite</li><li>Vitest</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/frontline/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><span class="project-note">Source code is private.</span></div>
+  </div>
+</article>
+<article class="project project--feature" id="project-foundycanvas" data-categories="productivity education">
+  <figure class="project-media"><img src="images/projects/foundycanvas.webp" alt="FoundyCanvas showing a product roadmap mind map with task nodes and a details panel" width="1280" height="800" loading="lazy" decoding="async" /></figure>
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live · open source</span><span class="project-cats">Productivity · Education</span></div>
+    <h3 class="project-title">FoundyCanvas</h3>
+    <p class="project-summary">A visual workspace for turning messy thoughts into plans: brainstorm on an infinite canvas, branch ideas into mind maps, then convert them into tasks.</p>
+    
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-2"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> More about this project</button>
+<div class="story-content" id="story-2"><div class="story-inner"><p>The canvas, Kanban board and task list share one data model, so a change in one view appears in the others. Mind maps are keyboard-driven (Tab for a child, Enter for a sibling). Work is stored in the browser and exports to JSON, Markdown, CSV, PNG or SVG.</p><ul class="check-list"><li>Optional Google account to sync a workspace across devices</li><li>No analytics and no AI dependency</li></ul><p class="mini-label">Not live yet</p><ul class="next-list"><li>Real-time collaborative editing (exploring, not built)</li></ul><dl class="facts"><div><dt>My role</dt><dd>Product idea, interaction design and testing. Built with AI coding agents under my direction.</dd></div><div><dt>What I learned</dt><dd>Keeping three views in sync is mostly a data-model problem, not a UI problem.</dd></div></dl></div></div>
+    <ul class="stack"><li>React</li><li>TypeScript</li><li>Zustand</li><li>Dexie</li><li>Supabase</li><li>Vite</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/Foundy-Canvas/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/Foundy-Canvas" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--feature" id="project-flashcards" data-categories="education productivity">
+  <figure class="project-media"><img src="images/projects/flashcards.webp" alt="Foundy Flashcards home screen offering Import cards, Create a deck or Try a starter deck" width="1280" height="800" loading="lazy" decoding="async" /></figure>
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live · works offline, no account needed</span><span class="project-cats">Education · Productivity</span></div>
+    <h3 class="project-title">Foundy Flashcards</h3>
+    <p class="project-summary">A privacy-first flashcard app built around active recall and spaced repetition, made because I wanted revision to take less time.</p>
+    
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-3"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> More about this project</button>
+<div class="story-content" id="story-3"><div class="story-inner"><p>Paste notes or drop a DOCX, PDF, CSV or text file and QuickImport turns question-and-answer blocks into cards you can review before importing. Six study modes, FSRS spaced-repetition scheduling, Markdown and maths support.</p><p class="mini-label">Not live yet</p><ul class="next-list"><li>Google sign-in, cloud sync and deck sharing are built but not yet switched on</li></ul><dl class="facts"><div><dt>My role</dt><dd>Designed the study flow and import format around how I actually revise; directed and reviewed the AI-assisted build and tested it with real study notes.</dd></div><div><dt>What I learned</dt><dd>An import tool has to fail gracefully: one bad card shouldn't reject a whole file.</dd></div></dl></div></div>
+    <ul class="stack"><li>React</li><li>TypeScript</li><li>Dexie</li><li>ts-fsrs</li><li>Firebase</li><li>Vite</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/Foundy-Flashcards/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/Foundy-Flashcards" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--feature" id="project-foundyfit" data-categories="productivity">
+  <figure class="project-media"><img src="images/projects/foundyfit.webp" alt="FoundyFit welcome screen with an orange mascot and the line Get active. Level up. Together." width="1280" height="800" loading="lazy" decoding="async" /></figure>
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--building">Version 1.1 live · family features planned</span><span class="project-cats">Productivity</span></div>
+    <h3 class="project-title">FoundyFit</h3>
+    <p class="project-summary">A playful fitness and wellbeing app that rewards showing up, not body measurements. Version 1 is single-user; the long-term idea is a family app.</p>
+    
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-4"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> More about this project</button>
+<div class="story-content" id="story-4"><div class="story-inner"><p>Plan workouts, log any activity, check in on how you feel and earn XP and rewards. It has a calendar with recurring plans, a private wellness journal, challenges, an original cartoon mascot, and English, Japanese and Thai. Everything stays on the device.</p><p class="mini-label">Not live yet</p><ul class="next-list"><li>Family groups, shared challenges and cross-device accounts (planned for 2.0)</li><li>Wearable integration and push notifications (planned)</li></ul><dl class="facts"><div><dt>My role</dt><dd>Concept, feature priorities, reward design and wellbeing guardrails. I decided what it should never score.</dd></div><div><dt>What I learned</dt><dd>Gamification needs limits: daily caps and no penalties for rest days.</dd></div></dl></div></div>
+    <ul class="stack"><li>React</li><li>TypeScript</li><li>Dexie</li><li>Zustand</li><li>PWA</li><li>Vite</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/FoundyFit/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/FoundyFit" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--feature" id="project-sleeve" data-categories="music">
+  <figure class="project-media"><img src="images/projects/sleeve.webp" alt="Sleeve home screen with the headline Music worth remembering and a row of vinyl records" width="1280" height="800" loading="lazy" decoding="async" /></figure>
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live</span><span class="project-cats">Music tech</span></div>
+    <h3 class="project-title">Sleeve</h3>
+    <p class="project-summary">A music journal for rating records, keeping listening notes and finding something new to play.</p>
+    
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-5"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> More about this project</button>
+<div class="story-content" id="story-5"><div class="story-inner"><p>Search Apple Music or paste a Spotify link, rate songs and albums out of 10, and keep notes. Connect Last.fm (or import Spotify listening history) to rate what you actually played. A random roll and genre shuffles help with discovery, and recap cards and taste-match links make it social without sharing your notes.</p><dl class="facts"><div><dt>My role</dt><dd>Interface and product design. The vinyl-inspired look is meant to make logging music feel like handling a record.</dd></div><div><dt>What I learned</dt><dd>Working with several music services means designing for missing data.</dd></div></dl></div></div>
+    <ul class="stack"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/sleeve/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/sleeve" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article></div>
+<h3 class="subhead" id="more-projects">More projects &amp; experiments</h3>
+<div class="project-grid project-grid--compact">
+<article class="project project--compact" id="project-academy" data-categories="education">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live · 54 courses published</span><span class="project-cats">Education</span></div>
+    <h3 class="project-title">DevFoundy Academy</h3>
+    <p class="project-summary">A free learning platform with structured courses, pathways, interactive labs and assessments. More in the DevFoundy section below.</p>
+    
+    
+    <ul class="stack"><li>JavaScript</li><li>HTML</li><li>CSS</li><li>Node test runner</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://devfoundyacadamy.is-cool.dev/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/DevFoundy/academy" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-stagetrack" data-categories="creative ai experimental">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--early">Early experiment</span><span class="project-cats">Creative tech · AI · Experimental</span></div>
+    <h3 class="project-title">StageTrack</h3>
+    <p class="project-summary">Camera-based tracking for theatre. The prototype draws a live skeleton overlay on rehearsal video and measures how fast performers move. The longer-term idea, not yet built, is letting that data inform lighting cues.</p>
+    <p class="why-line"><strong>Learned:</strong> Computer vision is easy to demo and hard to make reliable under stage lighting.</p>
+    
+    <ul class="stack"><li>JavaScript</li><li>Computer vision</li></ul>
+    <div class="project-links"><span class="project-note">Private prototype, no public link yet.</span></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-midpoint" data-categories="productivity experimental">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live</span><span class="project-cats">Productivity · Experimental</span></div>
+    <h3 class="project-title">Midpoint</h3>
+    <p class="project-summary">Finds a fair meeting spot for two or more people by ranking places on real travel time for everyone, using OpenStreetMap and OSRM routing.</p>
+    <p class="why-line">Why OSRM, not Google Maps? A paid distance-matrix API gets expensive quickly. OSRM keeps the project free and self-hostable.</p>
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-6"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> ./why-midpoint.sh</button>
+<div class="story-content" id="story-6"><div class="story-inner"><p>Meeting up with friends always turned into the same argument: someone picks a spot, and it’s usually convenient for them, not everyone. I wanted to replace that with a calculation, so the fair spot isn’t just whoever spoke first.</p></div></div>
+    
+    <ul class="stack"><li>TypeScript</li><li>OpenStreetMap</li><li>OSRM</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://midpoint-two.vercel.app" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/Midpoint" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-kineticform" data-categories="productivity">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live web build</span><span class="project-cats">Productivity</span></div>
+    <h3 class="project-title">KineticForm</h3>
+    <p class="project-summary">A mobile-first workout planner for logging sets and tracking progress, with device-local storage and optional calendar scheduling. My first React Native and Expo project.</p>
+    
+    
+    <ul class="stack"><li>React Native</li><li>Expo</li><li>TypeScript</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/KineticForm/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/KineticForm" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-debateai" data-categories="ai education">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--building">Demo</span><span class="project-cats">AI · Education</span></div>
+    <h3 class="project-title">DebateAI</h3>
+    <p class="project-summary">A debate preparation workspace with timed speech drafts, round history and structured model responses. The public demo uses prewritten sample output; live AI needs a model connection.</p>
+    
+    
+    <ul class="stack"><li>Next.js</li><li>TypeScript</li><li>Zod</li><li>Ollama</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/DebateAI/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/DebateAI" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-jarvis" data-categories="ai experimental">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--early">Prototype · runs locally</span><span class="project-cats">AI · Experimental</span></div>
+    <h3 class="project-title">JARVIS</h3>
+    <p class="project-summary">My personal assistant experiment: chat, voice, notes and saved conversations, with model tool calls and interactive panels. The interface needs a local Node.js server and a model connection.</p>
+    
+    
+    <ul class="stack"><li>JavaScript</li><li>Node.js</li><li>Tool calling</li></ul>
+    <div class="project-links"><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/jarvis-local-assistant" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-littleworld" data-categories="games experimental">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--live">Live</span><span class="project-cats">Game dev · Experimental</span></div>
+    <h3 class="project-title">Little World</h3>
+    <p class="project-summary">A browser simulation of residents with routines, needs and relationships, extended with city-building and a strategy map. Behaviour runs on simulation rules, not a language model.</p>
+    
+    
+    <ul class="stack"><li>JavaScript</li><li>Canvas</li></ul>
+    <div class="project-links"><a class="btn btn--small" href="https://intouchktakizawa.github.io/little-world-ai-town/" target="_blank" rel="noopener noreferrer">Live demo<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://github.com/IntouchKtakizawa/little-world-ai-town" target="_blank" rel="noopener noreferrer">Source<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-algos" data-categories="ai creative">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--archived">Channel</span><span class="project-cats">AI · Creative tech</span></div>
+    <h3 class="project-title">AlgosTheComic</h3>
+    <p class="project-summary">A fun-fact video channel run by an automated pipeline. It reached about 10K views on YouTube and 4,421 on Instagram at its peak.</p>
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-7"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> ./how-its-built.sh</button>
+<div class="story-content" id="story-7"><div class="story-inner"><p>GPT writes the script, ElevenLabs narrates it and an automation tool assembles the video, so no episode needs manual editing. It was my first time chaining AI tools into a pipeline rather than using them one at a time.</p></div></div>
+    
+    <ul class="stack"><li>GPT</li><li>ElevenLabs</li><li>Automation</li></ul>
+    <div class="project-links"><a class="btn btn--small btn--ghost" href="https://www.youtube.com/@AlgosTheComic" target="_blank" rel="noopener noreferrer">YouTube<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a><a class="btn btn--small btn--ghost" href="https://www.instagram.com/algosthecomic/" target="_blank" rel="noopener noreferrer">Instagram<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article>
+<article class="project project--compact" id="project-zombie" data-categories="games">
+  
+  <div class="project-body">
+    <div class="project-meta"><span class="status status--archived">Where it started</span><span class="project-cats">Game dev</span></div>
+    <h3 class="project-title">ZOMBIE Invader</h3>
+    <p class="project-summary">A zombie survival game made in Scratch: my first real attempt at programming logic and game design.</p>
+    
+    
+    <ul class="stack"><li>Scratch</li></ul>
+    <div class="project-links"><a class="btn btn--small btn--ghost" href="https://scratch.mit.edu/projects/893676050/" target="_blank" rel="noopener noreferrer">Scratch<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  </div>
+</article></div>
+<p class="empty-state" id="filter-empty" hidden>Nothing in this category yet. <button type="button" class="link-button" data-filter="all">Show all projects</button></p><!-- /render:projects -->
+
+          <p class="more-link">
+            Everything public is on
+            <a href="https://github.com/IntouchKtakizawa" target="_blank" rel="noopener noreferrer"
+              >GitHub<span class="ext" aria-hidden="true">↗</span
+              ><span class="sr-only"> (opens in a new tab)</span></a
+            >.
           </p>
         </div>
       </section>
 
-      <section id="skills" class="section">
-        <h2>
-          <span class="tag">02</span
-          ><span class="cmd">Ls <span class="cmd-target">Skills/</span></span>
-        </h2>
-        <div class="skills-grid">
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#127925;</span> Music
-              Production
-            </h3>
-            <div class="pills">
-              <span class="pill">GarageBand</span>
-              <span class="pill">MuseScore</span>
+      <!-- ============================== DEVFOUNDY ============================== -->
+      <section class="section section--devfoundy" id="devfoundy" aria-labelledby="devfoundy-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 03</span> DevFoundy</p>
+          <div class="df-head">
+            <img class="df-mark" src="images/devfoundy-mark.svg" alt="" width="72" height="72" />
+            <div>
+              <h2 id="devfoundy-title" class="section-title">
+                DevFoundy<span class="df-dot">.</span>
+              </h2>
+              <p class="df-tagline">My independent technology and education initiative.</p>
             </div>
           </div>
 
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#127928;</span>
-              Instruments
-            </h3>
-            <div class="pills">
-              <span class="pill">Guitar</span>
-              <span class="pill">Bass</span>
-              <span class="pill">Drums</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#127916;</span> Video
-              &amp; Film
-            </h3>
-            <div class="pills">
-              <span class="pill">CapCut</span>
-              <span class="pill">DaVinci Resolve (basic understanding)</span>
-              <span class="pill">Filmmaking</span>
-              <span class="pill">Documentary Production</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#128187;</span>
-              Programming
-            </h3>
-            <div class="pills">
-              <span class="pill">Python (basic)</span>
-              <span class="pill">Scratch</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#127917;</span>
-              Theatre Technical Direction
-            </h3>
-            <div class="pills">
-              <span class="pill">Lighting (basic)</span>
-              <span class="pill">QLab</span>
-              <span class="pill">Projection Systems</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#127760;</span> Web /
-              App Development
-            </h3>
-            <div class="pills">
-              <span class="pill">OpenStreetMap</span>
-              <span class="pill">OSRM</span>
-              <span class="pill">API Integration</span>
-            </div>
-          </div>
-
-          <div class="card skill-card">
-            <h3>
-              <span class="skill-icon" aria-hidden="true">&#129302;</span>
-              AI-Assisted Development
-            </h3>
-            <div class="pills">
-              <span class="pill">Claude</span>
-              <span class="pill">ChatGPT</span>
-              <span class="pill">Gemini</span>
-            </div>
-            <p class="skill-note">
-              Comfortable using AI tools for debugging, research, and iterating
-              on technical problems.
+          <div class="df-intro">
+            <p class="lede">
+              DevFoundy is the name I build under. It brings my apps, a free
+              learning platform and my writing together in one place.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" class="section">
-        <h2>
-          <span class="tag">03</span
-          ><span class="cmd"
-            >Ls -la <span class="cmd-target">Projects/</span></span
-          >
-        </h2>
-        <div class="projects-grid">
-          <a
-            class="card project-card"
-            href="https://scratch.mit.edu/projects/893676050/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div class="project-head">
-              <h3>ZOMBIE Invader</h3>
-              <span class="project-link">scratch.mit.edu &#8599;</span>
-            </div>
             <p>
-              A zombie survival game built in Scratch (currently in open beta),
-              exploring early programming logic and game design.
+              It isn’t a registered company or a business. It’s an independent
+              initiative I started to make useful software, experiment with new
+              technology and make technical learning easier to get into, and
+              it’s growing as I do.
             </p>
-          </a>
+          </div>
 
-          <div class="card project-card featured">
-            <span class="featured-badge">Flagship Project</span>
-            <a
-              class="featured-github"
-              href="https://github.com/IntouchKtakizawa/stagewrite-ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View StageWrite AI on GitHub"
-              >GitHub &#8599;</a
-            >
-            <img
-              class="project-image"
-              src="images/stagewrite-ai.webp"
-              alt="StageWrite AI logo"
-              width="1000"
-              height="497"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="project-head">
-              <h3>StageWrite AI</h3>
+          <div class="df-mission">
+            <div>
+              <h3 class="mini-head">Mission</h3>
+              <p>Build tools people actually use, and share what I learn while building them.</p>
             </div>
-            <p>
-              An all-in-one music writing assistant that helps musicians develop
-              ideas instead of generating entire songs for them. It combines
-              intelligent chord progression generation, chord recognition,
-              interactive instrument diagrams, realistic playback, rhythm tools,
-              a metronome, and MIDI features in one workspace.
-            </p>
-            <p class="why-line">
-              <strong>Why assist musicians, not replace them?</strong> Most AI
-              music tools focus on generating finished music. I wanted
-              StageWrite AI to work differently: I give it my musical ideas, and
-              it helps me explore chords, voicings, rhythms, and arrangements
-              while I stay in control of the actual composition.
-            </p>
-            <div class="project-links project-cta-row">
-              <a
-                href="https://intouchktakizawa.github.io/stagewrite-ai/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-button"
-                >Open StageWrite AI &#8599;</a
-              >
+            <div>
+              <h3 class="mini-head">Vision</h3>
+              <p>
+                Technical education that anyone can start for free, without
+                needing the right school or the right connections.
+              </p>
+            </div>
+            <div>
+              <h3 class="mini-head">Status</h3>
+              <p>Active and independent. Run by me, with AI-assisted development.</p>
             </div>
           </div>
 
-          <div class="card project-card">
-            <div class="project-head">
-              <h3>AlgosTheComic</h3>
-            </div>
-            <p>
-              A channel making fun fact videos that are interesting. Peaked at
-              10K views on YouTube and 4,421 views on Instagram.
-            </p>
-            <button class="story-toggle" type="button" aria-expanded="false">
-              <span class="story-toggle-icon">&gt;</span> ./how-its-built.sh
-            </button>
-            <div class="story-content">
-              <div class="story-inner">
-                <p>
-                  A fully automated content channel producing fun-fact videos on
-                  science and trivia topics. Built an end-to-end pipeline
-                  &mdash; GPT generates scripts, ElevenLabs handles voice
-                  narration, and an automation tool assembles the final video
-                  &mdash; requiring no manual editing per episode.
-                </p>
-              </div>
-            </div>
-            <div class="project-links">
-              <a
-                href="https://www.youtube.com/@AlgosTheComic"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link"
-                >YouTube &#8599;</a
-              >
-              <a
-                href="https://www.instagram.com/algosthecomic/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link"
-                >Instagram &#8599;</a
-              >
-            </div>
-          </div>
-        </div>
-
-        <button
-          class="story-toggle other-projects-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="other-projects"
-        >
-          <span class="story-toggle-icon" aria-hidden="true">&gt;</span> Other
-          projects
-        </button>
-        <div class="story-content other-projects-content" id="other-projects">
-          <div class="story-inner">
-            <div class="card project-card other-project-card">
+          <div class="academy">
+            <figure class="academy-media">
               <img
-                class="project-image"
-                src="images/midpoint-demo.webp"
-                alt="Midpoint app showing a map with ranked meeting-point suggestions in Bangkok"
-                width="1000"
-                height="484"
+                src="images/projects/academy.webp"
+                alt="DevFoundy Academy course catalogue: 54 published courses and 19 in development across 6 schools"
+                width="1280"
+                height="800"
                 loading="lazy"
                 decoding="async"
               />
-              <div class="project-head">
-                <h3>Midpoint</h3>
-                <a
-                  class="project-link"
-                  href="https://github.com/IntouchKtakizawa/Midpoint"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub &#8599;</a
-                >
-              </div>
+            </figure>
+            <div class="academy-body">
+              <h3 class="block-title">DevFoundy Academy</h3>
               <p>
-                Passion project &mdash; finds a fair, convenient meeting spot
-                for two or more people using OpenStreetMap and OSRM for real
-                travel-time ranking, with live constraint-solving across
-                everyone's transit options.
+                A free learning platform with <strong>54 published courses</strong>
+                and 19 more in development, across six schools: artificial
+                intelligence, programming, computer science, creative technology,
+                education and professional practice.
               </p>
-              <p class="why-line">
-                <strong>Why OSRM, not Google Maps?</strong> The Distance Matrix
-                API racks up real cost at scale. OSRM keeps the whole stack free
-                and self-hostable &mdash; a deliberate engineering tradeoff, not
-                a limitation.
-              </p>
-              <button class="story-toggle" type="button" aria-expanded="false">
-                <span class="story-toggle-icon">&gt;</span> ./why-midpoint.sh
-              </button>
-              <div class="story-content">
-                <div class="story-inner">
-                  <p>
-                    Why build this? Meeting up with friends always turned into
-                    the same argument &mdash; someone picks a spot, and it's
-                    usually convenient for them, not everyone. I wanted to
-                    replace that with a calculation: rank locations by actual
-                    travel time for every person involved, so the "fair" spot
-                    isn't just whoever spoke first.
-                  </p>
+              <div class="feature-status">
+                <div>
+                  <p class="mini-label mini-label--live">Live now</p>
+                  <ul class="check-list">
+                    <li>Structured courses with lessons, exercises and assessments</li>
+                    <li>Learning pathways and a course catalogue with search</li>
+                    <li>Interactive labs for code, prompts, SQL and algorithms</li>
+                    <li>Progress tracking and a dashboard, saved in your browser</li>
+                    <li>Completion certificates, clearly labelled as self-issued</li>
+                  </ul>
+                </div>
+                <div>
+                  <p class="mini-label">Built, not switched on yet</p>
+                  <ul class="next-list">
+                    <li>Google sign-in</li>
+                    <li>Cloud sync across devices</li>
+                  </ul>
                 </div>
               </div>
-              <div class="project-links">
-                <a
-                  href="https://midpointopensource.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link"
-                  >Live Demo &#8599;</a
+              <p class="muted">
+                Courses are drafted with AI agents to standards I set. Automated
+                checks run every code exercise, and I review the output before
+                anything is published.
+              </p>
+              <p>
+                <a class="btn btn--small" href="https://devfoundyacadamy.is-cool.dev/" target="_blank" rel="noopener noreferrer"
+                  >Open the Academy<span class="ext" aria-hidden="true">↗</span
+                  ><span class="sr-only"> (opens in a new tab)</span></a
                 >
-              </div>
+              </p>
             </div>
           </div>
+
+          <div class="df-columns">
+            <div>
+              <h3 class="mini-head">Products</h3>
+              <ul class="product-list">
+                <li><a href="#project-stagewrite">StageWrite Studio</a><span>songwriting</span></li>
+                <li><a href="#project-foundycanvas">FoundyCanvas</a><span>visual planning</span></li>
+                <li><a href="#project-flashcards">Foundy Flashcards</a><span>revision</span></li>
+                <li><a href="#project-foundyfit">FoundyFit</a><span>fitness &amp; wellbeing</span></li>
+                <li><a href="#project-academy">DevFoundy Academy</a><span>courses</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="mini-head">What I do</h3>
+              <ul class="tag-list">
+                <li>Product ideas</li>
+                <li>Software development</li>
+                <li>UI/UX design</li>
+                <li>Technical architecture</li>
+                <li>Project management</li>
+                <li>Documentation</li>
+                <li>Quality assurance</li>
+                <li>Deployment</li>
+                <li>Course development</li>
+                <li>Branding</li>
+                <li>Community</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="mini-head">Writing</h3>
+              <p>
+                My articles and project reflections live in the founder’s
+                journal on DevFoundy. This site stays about me; DevFoundy is
+                where the work and the writing live.
+              </p>
+            </div>
+          </div>
+
+          <p class="df-links">
+            <a class="btn" href="https://devfoundy.github.io/DevFoundy/" target="_blank" rel="noopener noreferrer"
+              >Visit DevFoundy<span class="ext" aria-hidden="true">↗</span
+              ><span class="sr-only"> (opens in a new tab)</span></a
+            >
+            <a class="btn btn--ghost" href="https://devfoundy.github.io/DevFoundy/journal.html" target="_blank" rel="noopener noreferrer"
+              >Read the journal<span class="ext" aria-hidden="true">↗</span
+              ><span class="sr-only"> (opens in a new tab)</span></a
+            >
+          </p>
         </div>
       </section>
 
-      <section id="experience" class="section">
-        <h2>
-          <span class="tag">04</span
-          ><span class="cmd"
-            >Cat <span class="cmd-target">Experience.log</span></span
-          >
-        </h2>
+      <!-- ============================== BEYOND ============================== -->
+      <section class="section" id="beyond" aria-labelledby="beyond-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 04</span> Beyond the code</p>
+          <h2 id="beyond-title" class="section-title">Beyond the code</h2>
 
-        <h3 class="subheading">Current</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Tech Director</h3>
-                <span class="timeline-date">Current</span>
-              </div>
-              <p class="timeline-sub">
-                The Clique (inspired by Mean Girls) &mdash; School Theatre
-                Production
-              </p>
+          <div class="beyond-grid">
+            <article class="panel panel--chess" aria-labelledby="chess-title">
+              <div class="chess-board" aria-hidden="true"></div>
+              <h3 id="chess-title" class="block-title">Chess</h3>
               <p>
-                Leading the technical production team, overseeing lighting,
-                projection, and show control.
+                I mostly play blitz and bullet. I like sharp tactical positions,
+                and I learn the most by going back over the games I lost. Chess
+                trains pattern recognition and deciding under time pressure, which
+                is also useful when a show cue goes wrong.
               </p>
-              <button class="story-toggle" type="button" aria-expanded="false">
-                <span class="story-toggle-icon">&gt;</span>
-                ./why-tech-director.sh
-              </button>
-              <div class="story-content">
-                <div class="story-inner">
-                  <p>
-                    After learning projection, I wanted to understand the whole
-                    system, not just my one piece of it. Lighting, sound, QLab,
-                    all of it, seeing how everything connects is what actually
-                    interests me, and that's what pushed me to take on the Tech
-                    Director role for The Clique (inspired by Mean Girls).
-                  </p>
-                  <p>
-                    When we started, our team was only 4 people, and shortly
-                    after one member left, which left the rest of us struggling
-                    to keep up. I didn't want future members to go through that
-                    same struggle, so a big part of why I wanted this role was
-                    to build a more stress free environment for the team. As
-                    Tech Director I'm responsible for whether the entire
-                    technical side works, not just one station, and I like that
-                    a lot more than just doing a single task. Part of why I
-                    wanted this role is training the next generation of the team
-                    too, so the program keeps running well after I leave. I want
-                    to leave the tech program stronger than I found it, not just
-                    hold the title.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+              <p class="muted">
+                No official title, and no rating here: it changes every week.
+                Some tournament results:
+              </p>
+              <!-- render:chess --><ol class="chess-log"><li><span class="chess-when">2026</span><span class="chess-event">Kings College Chess Tournament</span><span class="chess-result">3rd overall · 4/6</span><span class="chess-detail">280 competitors. Played the national champion of Thailand (loss) and three FIDE-rated opponents (1 win, 2 losses)</span></li><li><span class="chess-when">2026</span><span class="chess-event">GBAC Chess Tournament</span><span class="chess-result">Team 1st</span><span class="chess-detail">School boys’ team, 8–12 schools. 5 games: 4 wins, 1 loss</span></li><li><span class="chess-when">2025</span><span class="chess-event">Pattana Chess Tournament</span><span class="chess-result">4th individual · team 3rd</span><span class="chess-detail">6 games: 4 wins, 2 losses. Faced two FIDE-rated players (1 win, 1 loss)</span></li><li><span class="chess-when">2025</span><span class="chess-event">Kings College Chess Tournament</span><span class="chess-result">Individual 12th–18th</span><span class="chess-detail">School team</span></li></ol><!-- /render:chess -->
+            </article>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>BeMyEyes Volunteer</h3>
-                <span class="timeline-date"
-                  >Current &middot; since Jul 4, 2026</span
-                >
-              </div>
-              <p class="timeline-sub">BeMyEyes</p>
+            <article class="panel" aria-labelledby="bme-title">
+              <p class="mini-label mini-label--live">Volunteer · current</p>
+              <h3 id="bme-title" class="block-title">Be My Eyes</h3>
               <p>
-                Volunteers on video calls to help blind and low-vision users
+                I volunteer on video calls to help blind and low-vision people
                 with everyday tasks.
               </p>
-              <button class="story-toggle" type="button" aria-expanded="false">
-                <span class="story-toggle-icon">&gt;</span> ./why-bemyeyes.sh
+              <button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-bme">
+                <span class="story-toggle-icon" aria-hidden="true">&gt;</span> ./why-bemyeyes.sh
               </button>
-              <div class="story-content">
+              <div class="story-content" id="story-bme">
                 <div class="story-inner">
                   <p>
-                    I signed up as a BeMyEyes volunteer because it's one of the
-                    most direct ways I've found to use ordinary tech, just a
-                    phone camera and a video call, to solve a real problem for
-                    someone in real time. A call comes in, I describe what I
-                    see: an expiration date, a bus number, the color of a shirt.
-                    Small ask most of the time, but it matters a lot to the
+                    It’s one of the most direct ways I’ve found to use ordinary
+                    technology, a phone camera and a video call, to solve a real
+                    problem for someone in real time. A call comes in and I
+                    describe what I see: an expiry date, a bus number, the
+                    colour of a shirt. Usually a small ask, but it matters to the
                     person on the other end.
                   </p>
                   <p>
-                    It also connects to why I'm drawn to biomedical and
-                    aerospace engineering, both about building systems that
-                    extend what the body can do. BeMyEyes is the low tech, human
-                    version of that, acting as someone's eyes for thirty
-                    seconds.
+                    It connects to my interest in medicine and assistive
+                    technology, which is about building systems that extend what
+                    people can do. This is the low-tech, human version: being
+                    someone’s eyes for thirty seconds.
                   </p>
                   <p>
-                    There are around a million blind and low vision users on the
-                    app but over ten million volunteers, so the odds of a call
-                    reaching me are slim. That doesn't bother me. It just means
-                    most calls only get answered because someone happened to be
-                    free when others weren't. Being one of the people available
-                    for that, even rarely, feels worth it.
+                    There are far more volunteers than users, so calls reaching me
+                    are rare. That doesn’t bother me. Being one of the people
+                    available when others aren’t still feels worth it.
                   </p>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
+            </article>
 
-        <h3 class="subheading">Past</h3>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>VPA Department Representative</h3>
-                <span class="timeline-date">2026</span>
-              </div>
-              <p class="timeline-sub">
-                Open House &mdash; Visual and Performing Arts
-              </p>
-              <p>
-                Represented the VPA department and welcomed prospective students
-                and families to the school community.
-              </p>
-              <button class="story-toggle" type="button" aria-expanded="false">
-                <span class="story-toggle-icon">&gt;</span>
-                ./why-vpa-representative.sh
-              </button>
-              <div class="story-content">
-                <div class="story-inner">
-                  <p>
-                    I volunteered to be a Visual and Performing Arts (VPA)
-                    department representative because this school has been an
-                    incredible environment of support and dedication ever since
-                    I joined. The teachers in the VPA department, in particular,
-                    have gone above and beyond to foster creativity and build
-                    our confidence. Because of the impact they&rsquo;ve had on
-                    my journey, I wanted to step up and give back. My goal is to
-                    help showcase everything our department has to offer,
-                    ensuring that new and upcoming students immediately feel
-                    that same sense of encouragement and see just how vibrant
-                    and dedicated the VPA community truly is.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Tech Team Lead &amp; Projection Technician</h3>
-                <span class="timeline-date">2026</span>
-              </div>
-              <p class="timeline-sub">
-                Aladdin &mdash; School Theatre Production
-              </p>
-              <p>
-                Led the tech team and operated projection systems to support
-                live scene design and staging.
-              </p>
-              <button class="story-toggle" type="button" aria-expanded="false">
-                <span class="story-toggle-icon">&gt;</span> ./why-projection.sh
-              </button>
-              <div class="story-content">
-                <div class="story-inner">
-                  <p>
-                    Watching Hakuna Matata as a House Usher, I got to see the
-                    tech side of the production up close for the first time, and
-                    it sparked something in me. I found myself way more
-                    interested in how the show was being run technically than I
-                    expected, and that's what pulled me toward becoming a
-                    Projection Technician for Aladdin.
-                  </p>
-                  <p>
-                    I've always been drawn to how technical show control works,
-                    projection, timing, cues, since it's basically engineering
-                    happening live with zero room for error. Projection also
-                    sits right between the creative side of a show and the
-                    technical side, so it's not just art and not just hardware,
-                    it's both, and that overlap is exactly what I find
-                    interesting. This was also the first time I was trusted with
-                    real systems where a mistake would actually show, live, in
-                    front of an audience, and instead of stressing me out, that
-                    pressure made me want to get better at it.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>House Usher</h3>
-                <span class="timeline-date">2025</span>
-              </div>
-              <p class="timeline-sub">
-                Hakuna Matata &mdash; School Theatre Production
-              </p>
-              <p>
-                Supported front-of-house operations and audience experience.
-              </p>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Student Council</h3>
-                <span class="timeline-date">2023&ndash;2024 Academic Year</span>
-              </div>
-              <p class="timeline-sub">School Student Council</p>
-              <p>Served as a member of the school's student council.</p>
-            </div>
+            <article class="panel panel--interests" aria-labelledby="interests-title">
+              <h3 id="interests-title" class="block-title">Also on my mind</h3>
+              <dl class="interest-list">
+                <div><dt>Electronics &amp; hardware</dt><dd>Taking things apart to see how they work, and occasionally putting them back together.</dd></div>
+                <div><dt>Psychology</dt><dd>Why people trust, use and get attached to technology, including AI.</dd></div>
+                <div><dt>Medicine &amp; biotechnology</dt><dd>Where engineering meets the human body.</dd></div>
+                <div><dt>Research &amp; writing</dt><dd>Learning to read studies properly and separate evidence from opinion.</dd></div>
+                <div><dt>Fitness</dt><dd>Training regularly, which is partly why FoundyFit and KineticForm exist.</dd></div>
+                <div><dt>School life</dt><dd>Student council member, 2023–2024.</dd></div>
+              </dl>
+            </article>
           </div>
         </div>
       </section>
 
-      <section id="achievements" class="section">
-        <h2>
-          <span class="tag">05</span
-          ><span class="cmd"
-            >Cat <span class="cmd-target">Achievements.md</span></span
-          >
-        </h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Japanese Category &mdash; Eastern Language Interhouse</h3>
-                <span class="timeline-date">May 27, 2026</span>
+      <!-- ============================== THEATRE ============================== -->
+      <section class="section section--theatre" id="theatre" aria-labelledby="theatre-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 05</span> Theatre</p>
+          <div class="section-head">
+            <h2 id="theatre-title" class="section-title">Theatre &amp; technical production</h2>
+            <p class="section-intro">
+              Theatre is where I learned to lead. As Tech Director for
+              <em>The Clique</em>, I’m responsible for the technical side of the
+              show working, every performance, in front of a live audience.
+            </p>
+          </div>
+
+          <div class="theatre-grid">
+            <div>
+              <h3 class="mini-head">Cue sheet</h3>
+              <!-- render:theatre-timeline --><ol class="cue-list">
+<li class="cue cue--current">
+  <span class="cue-number" aria-hidden="true">Q04</span>
+  <div class="cue-body">
+    <div class="cue-head"><h4>Tech Director</h4><span class="cue-when">Current</span></div>
+    <p class="cue-production">The Clique (inspired by Mean Girls)</p>
+    <p>Leading the technical team: lighting, audio playback, projection and show control, from planning through tech rehearsals to performance.</p>
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-8"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> ./why-tech-director.sh</button>
+<div class="story-content" id="story-8"><div class="story-inner"><p>After learning projection, I wanted to understand the whole system, not just my one piece of it. Lighting, sound, QLab: seeing how everything connects is what interests me, and that pushed me to take on the Tech Director role.</p><p>When we started, our team was only four people, and shortly after, one member left, which left the rest of us struggling to keep up. I didn’t want future members to go through that, so a big part of why I wanted this role was to build a calmer environment for the team. As Tech Director I’m responsible for whether the entire technical side works, not just one station, and I like that much more than doing a single task. I also want to train the next generation of the team, so the program keeps running well after I leave. I want to leave it stronger than I found it, not just hold the title.</p></div></div>
+  </div>
+</li>
+<li class="cue">
+  <span class="cue-number" aria-hidden="true">Q03</span>
+  <div class="cue-body">
+    <div class="cue-head"><h4>Tech Team Lead &amp; Projection Technician</h4><span class="cue-when">2026</span></div>
+    <p class="cue-production">Aladdin</p>
+    <p>Led the tech team and ran projection to support live scene design and staging.</p>
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-9"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> ./why-projection.sh</button>
+<div class="story-content" id="story-9"><div class="story-inner"><p>Working front of house on Hakuna Matata, I saw the technical side of a production up close for the first time. I was more interested in how the show was being run than I expected, and that pulled me towards projection for Aladdin.</p><p>Show control (projection, timing, cues) is basically engineering happening live with no room for error. Projection sits between the creative and the technical side of a show, and that overlap is exactly what I find interesting. It was also the first time I was trusted with systems where a mistake would show, live, in front of an audience. Instead of stressing me out, that pressure made me want to get better.</p></div></div>
+  </div>
+</li>
+<li class="cue">
+  <span class="cue-number" aria-hidden="true">Q02</span>
+  <div class="cue-body">
+    <div class="cue-head"><h4>Visual &amp; Performing Arts representative</h4><span class="cue-when">2026</span></div>
+    <p class="cue-production">School open house</p>
+    <p>Represented the department and welcomed prospective students and families.</p>
+    
+<button class="story-toggle" type="button" aria-expanded="false" aria-controls="story-10"><span class="story-toggle-icon" aria-hidden="true">&gt;</span> ./why-vpa-representative.sh</button>
+<div class="story-content" id="story-10"><div class="story-inner"><p>The teachers in our Visual and Performing Arts department have gone above and beyond to build our creativity and confidence. I volunteered because I wanted to give something back and help new students see how supportive and active the department is.</p></div></div>
+  </div>
+</li>
+<li class="cue">
+  <span class="cue-number" aria-hidden="true">Q01</span>
+  <div class="cue-body">
+    <div class="cue-head"><h4>House Usher</h4><span class="cue-when">2025</span></div>
+    <p class="cue-production">Hakuna Matata</p>
+    <p>Front-of-house operations and audience experience: where my interest in the technical side began.</p>
+    
+  </div>
+</li></ol><!-- /render:theatre-timeline -->
+            </div>
+            <div class="theatre-side">
+              <div class="panel panel--flat">
+                <h3 class="mini-head">What I handle</h3>
+                <!-- render:theatre-responsibilities --><ul class="check-list check-list--columns"><li>Technical direction and production planning</li><li>Stage lighting and lighting cue planning</li><li>Audio playback and show control in QLab</li><li>Projection</li><li>Backdrop preparation</li><li>Running technical rehearsals</li><li>Calling and coordinating cues</li><li>Training and supporting newer technicians</li><li>Troubleshooting under pressure</li><li>Working with performers, directors and crew</li></ul><!-- /render:theatre-responsibilities -->
               </div>
-              <p class="timeline-sub">1st place (out of 4 teams)</p>
-              <p>
-                Competed representing his house in the Japanese category,
-                drawing on his Japanese heritage.
-              </p>
+              <div class="panel panel--flat">
+                <h3 class="mini-head">What it’s taught me</h3>
+                <ul class="tag-list">
+                  <li>Leadership</li>
+                  <li>Clear communication</li>
+                  <li>Responsibility</li>
+                  <li>Collaboration</li>
+                  <li>Staying calm under pressure</li>
+                  <li>Time management</li>
+                  <li>Problem-solving</li>
+                  <li>Creative decisions</li>
+                </ul>
+                <p class="muted">
+                  Off stage I help with school technology and audiovisual work,
+                  including a student hackathon, and I’m experimenting with
+                  <a href="#project-stagetrack">camera tracking for stage lighting</a>.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Top of Year &mdash; Japanese</h3>
-                <span class="timeline-date">2025&ndash;2026</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Top of Year &mdash; Japanese</h3>
-                <span class="timeline-date">2024&ndash;2025</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Top of Year &mdash; Financial Literacy</h3>
-                <span class="timeline-date">2024&ndash;2025</span>
-              </div>
-            </div>
+          <div class="bridge">
+            <h3 class="block-title">Where theatre meets software</h3>
+            <p>
+              A show and a software release have more in common than people
+              expect. Both need systems thinking, precision, planning, testing
+              and reliable execution, and both punish anyone who skips the
+              rehearsal.
+            </p>
+            <table class="bridge-table">
+              <caption class="sr-only">How theatre practices map to software practices</caption>
+              <thead>
+                <tr><th scope="col">In the theatre</th><th scope="col">In software</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Writing the cue list</td><td>Writing the spec and test plan</td></tr>
+                <tr><td>Tech rehearsal</td><td>Testing and QA</td></tr>
+                <tr><td>Calling the show</td><td>Running a release</td></tr>
+                <tr><td>A cue fires late on opening night</td><td>A bug reaches production</td></tr>
+                <tr><td>Training the next crew</td><td>Writing documentation</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      <section id="music" class="section">
-        <h2>
-          <span class="tag">06</span
-          ><span class="cmd"
-            >Afplay <span class="cmd-target">Music/</span></span
-          >
-        </h2>
-        <div class="card">
-          <p>
-            Multi-instrumentalist playing <strong>guitar</strong>,
-            <strong>bass</strong>, and <strong>drums</strong>. Likes to practise
-            freestyling in his spare time.
+      <!-- ============================== MUSIC ============================== -->
+      <section class="section section--music" id="music" aria-labelledby="music-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 06</span> Music</p>
+          <div class="music-head">
+            <h2 id="music-title" class="section-title">Music</h2>
+            <div class="eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <p class="lede music-lede">
+            I play guitar, drums and bass, study music at school, drum in a band
+            called Green Shecktors and write my own songs. I also like to
+            freestyle when nobody’s listening. Music is where a lot of my
+            software ideas start.
           </p>
-          <ul class="performances">
-            <li>
-              <span class="performance-date">2026</span>
-              Performed as drummer with <strong>Green Shecktors</strong> at a
-              rock concert event at his school.
-            </li>
-            <li>
-              <span class="performance-date">2026</span>
-              Performed as drummer with <strong>Green Shecktors</strong> at a
-              concert at his school.
-            </li>
-            <li>
-              <span class="performance-date">2026</span>
-              Performed with his band <strong>Green Shecktors</strong> (formerly
-              <em>BadiohLeg</em>).
-            </li>
-          </ul>
+
+          <!-- render:music --><div class="liner">
+  <section class="liner-col" aria-labelledby="m-originals"><h3 id="m-originals" class="liner-head">Side A · Originals</h3><ol class="tracklist"><li><span class="track-title">OUT OF REACH</span><span class="track-status">Original song · recording in progress</span><span class="track-note">Written and arranged by me. Not released yet.</span></li></ol></section>
+  <section class="liner-col" aria-labelledby="m-live"><h3 id="m-live" class="liner-head">Side B · Live</h3><ol class="tracklist tracklist--live"><li><span class="track-when">2026</span><span>Drummer with Green Shecktors at a school rock concert</span></li><li><span class="track-when">2026</span><span>Drummer with Green Shecktors at a school concert</span></li><li><span class="track-when">2026</span><span>Performed with Green Shecktors (formerly BadiohLeg)</span></li></ol></section>
+  <section class="liner-col" aria-labelledby="m-kit"><h3 id="m-kit" class="liner-head">Instruments &amp; tools</h3><ul class="tag-list tag-list--strong"><li>Guitar</li><li>Drums</li><li>Bass</li></ul><ul class="tag-list"><li>GarageBand</li><li>MuseScore</li><li>MIDI</li><li>StageWrite</li></ul></section>
+  <section class="liner-col" aria-labelledby="m-listen"><h3 id="m-listen" class="liner-head">On repeat</h3><p class="listening">Radiohead · Muse · Linkin Park · Laufey · Daniel Caesar</p><ul class="tag-list"><li>Alternative rock</li><li>Indie</li><li>Experimental</li><li>Jazz</li><li>Bossa nova</li><li>Japanese jazz fusion</li><li>Gothic</li><li>Musical theatre</li></ul></section>
+</div><!-- /render:music -->
+
+          <div class="workflow">
+            <h3 class="mini-head">How a song gets made</h3>
+            <ol class="workflow-steps">
+              <li><span>Idea</span>a riff or melody on guitar</li>
+              <li><span>Chords</span>sketched and tested in <a href="#project-stagewrite">StageWrite</a></li>
+              <li><span>Arrangement</span>parts in MuseScore or GarageBand, via MIDI</li>
+              <li><span>Recording</span>tracking and mixing in a DAW</li>
+            </ol>
+            <p class="muted">
+              StageWrite started because I wanted a better way to develop chord
+              ideas without handing the song to an AI. <a href="#project-sleeve">Sleeve</a>
+              came from wanting to remember what I listen to and why.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section id="chess" class="section">
-        <h2>
-          <span class="tag">07</span
-          ><span class="cmd"
-            >Chess <span class="cmd-target">--Stats</span></span
-          >
-        </h2>
-        <div class="card">
-          <p>Enjoys playing chess and used to compete in tournaments.</p>
+      <!-- ============================== EDUCATION ============================== -->
+      <section class="section" id="education" aria-labelledby="education-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 07</span> Education</p>
+          <div class="section-head">
+            <h2 id="education-title" class="section-title">Education &amp; learning</h2>
+            <p class="section-intro">
+              School gives me breadth and projects give me depth. I’m most
+              engaged when subjects connect: AI and psychology, biology and
+              engineering, maths and music.
+            </p>
+          </div>
+          <!-- render:education --><div class="edu-grid">
+  <section class="edu-col" aria-labelledby="e-now"><h3 id="e-now" class="mini-head">Now · Year 10 · IGCSE</h3><ul class="tag-list"><li>Computer Science</li><li>Mathematics</li><li>Physics</li><li>Chemistry</li><li>Biology</li><li>Psychology</li><li>English Literature</li><li>Music</li><li>Thai</li></ul><p class="muted">Hoping to take Computer Science, Mathematics and Physics at A Level.</p></section>
+  <section class="edu-col" aria-labelledby="e-ach"><h3 id="e-ach" class="mini-head">Recognition</h3><ul class="plain-list"><li><span class="li-title">1st place — Japanese category, Eastern Language Interhouse</span><span class="li-meta">2026 · Out of four teams</span></li><li><span class="li-title">Top of Year — Japanese</span><span class="li-meta">2025–2026</span></li><li><span class="li-title">Top of Year — Japanese</span><span class="li-meta">2024–2025</span></li><li><span class="li-title">Top of Year — Financial Literacy</span><span class="li-meta">2024–2025</span></li></ul></section>
+</div><!-- /render:education -->
+
+          <h3 class="subhead" id="learning-title">Independent learning</h3>
+          <!-- render:learning --><ul class="credential-grid"><li class="credential credential--study"><span class="credential-kind">Independent study</span><span class="credential-title">AI Foundations</span><span class="credential-provider">OpenAI Academy</span></li><li class="credential credential--study"><span class="credential-kind">Independent study</span><span class="credential-title">AI Design &amp; API</span><span class="credential-provider">OpenAI Academy</span></li><li class="credential credential--study"><span class="credential-kind">Independent study</span><span class="credential-title">Large language models and AI agents</span><span class="credential-provider">Independent study and project work</span></li><li class="credential credential--study"><span class="credential-kind">Independent study</span><span class="credential-title">Computer vision for live performance</span><span class="credential-provider">Independent study (StageTrack)</span></li><li class="credential credential--study"><span class="credential-kind">Independent study</span><span class="credential-title">Course design and learning science</span><span class="credential-provider">Independent study (DevFoundy Academy)</span></li></ul>
+<p class="legend"><span class="legend-item credential--study">Independent study</span><span class="legend-note">Certificates are linked only where I can show one.</span></p><!-- /render:learning -->
         </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Kings College Chess Tournament</h3>
-                <span class="timeline-date">2025</span>
-              </div>
-              <p class="timeline-sub">Kings College &mdash; School Team</p>
-              <ul class="stat-list">
-                <li>Overall team placement: below 3rd place</li>
-                <li>Overall individual placement: 12th&ndash;18th</li>
-              </ul>
-            </div>
-          </div>
+      </section>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Pattana Chess Tournament</h3>
-                <span class="timeline-date">Nov 1, 2025</span>
-              </div>
-              <p class="timeline-sub">
-                School Team &amp; Individual Tournament
-              </p>
-              <ul class="stat-list">
-                <li>6 games &mdash; 4 wins / 2 losses</li>
-                <li>Faced 2 FIDE-rated players (1 win / 1 loss)</li>
-                <li>Overall team placement: 3rd place</li>
-                <li>Overall individual placement: 4th place</li>
-              </ul>
-            </div>
+      <!-- ============================== SKILLS ============================== -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 08</span> Skills</p>
+          <div class="section-head">
+            <h2 id="skills-title" class="section-title">Skills, with evidence</h2>
+            <p class="section-intro">
+              Tools and disciplines I’ve used in real work, not a claim of expert
+              level. Each group points to where you can see it.
+            </p>
           </div>
+          <!-- render:skills --><div class="skills-grid"><section class="skill-group" aria-label="Software development"><h3 class="mini-head">Software development</h3><ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vite</li><li>Python (basics)</li><li>Git &amp; GitHub</li><li>Responsive design</li><li>API integration</li></ul><p class="skill-evidence">Seen in <a href="#project-stagewrite">StageWrite Studio</a>, <a href="#project-foundycanvas">FoundyCanvas</a>, <a href="#project-midpoint">Midpoint</a></p></section><section class="skill-group" aria-label="AI"><h3 class="mini-head">AI</h3><ul class="tag-list"><li>AI-assisted development</li><li>Prompt engineering</li><li>LLM experimentation</li><li>Multi-agent coding workflows</li><li>AI product prototyping</li></ul><p class="skill-evidence">Seen in <a href="#project-jarvis">JARVIS</a>, <a href="#project-debateai">DebateAI</a>, <a href="#project-algos">AlgosTheComic</a></p></section><section class="skill-group" aria-label="Infrastructure &amp; workflow"><h3 class="mini-head">Infrastructure &amp; workflow</h3><ul class="tag-list"><li>GitHub Pages</li><li>Cloudflare Pages</li><li>Vercel</li><li>Firebase</li><li>Supabase</li><li>Authentication</li><li>Offline sync</li><li>Automated testing</li><li>Technical documentation</li></ul><p class="skill-evidence">Seen in <a href="#project-flashcards">Foundy Flashcards</a>, <a href="#project-foundycanvas">FoundyCanvas</a>, <a href="#project-academy">DevFoundy Academy</a></p></section><section class="skill-group" aria-label="Creative technology"><h3 class="mini-head">Creative technology</h3><ul class="tag-list"><li>Three.js</li><li>Blender</li><li>Computer vision</li><li>Web Audio</li><li>MIDI</li><li>DAWs</li><li>QLab</li><li>Stage lighting</li><li>Video editing</li></ul><p class="skill-evidence">Seen in <a href="#project-frontlines">Frontlines</a>, <a href="#project-stagetrack">StageTrack</a>, <a href="#project-stagewrite">StageWrite Studio</a></p></section><section class="skill-group" aria-label="Working with people"><h3 class="mini-head">Working with people</h3><ul class="tag-list"><li>Technical leadership</li><li>Project management</li><li>Collaboration</li><li>Problem-solving</li><li>Product thinking</li><li>Research</li><li>Creative direction</li><li>Communication</li></ul><p class="skill-evidence">Tech Director for The Clique · founder of DevFoundy</p></section></div><!-- /render:skills -->
+        </div>
+      </section>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>GBAC Chess Tournament</h3>
-                <span class="timeline-date">Jan 1, 2026</span>
-              </div>
-              <p class="timeline-sub">
-                Brighton College &mdash; School Boys' Team, 8&ndash;12 schools
-                competing
-              </p>
-              <ul class="stat-list">
-                <li>5 games &mdash; 4 wins / 1 loss</li>
-                <li>Team finished 1st place overall</li>
-              </ul>
+      <!-- ============================== NOW / NEXT ============================== -->
+      <section class="section" id="now" aria-labelledby="now-title">
+        <div class="wrap">
+          <p class="cue-label"><span>Cue 09</span> Now &amp; next</p>
+          <h2 id="now-title" class="section-title">Now &amp; next</h2>
+          <div class="now-grid">
+            <div>
+              <h3 class="mini-head">Right now</h3>
+              <!-- render:now --><ul class="now-list"><li><span class="now-area">Theatre</span>Tech Director for The Clique.</li><li><span class="now-area">Games</span>Making Frontlines more fun to play, guided by playtesting.</li><li><span class="now-area">Education</span>Getting DevFoundy Academy accounts and sync ready to switch on.</li><li><span class="now-area">Music</span>Recording OUT OF REACH.</li><li><span class="now-area">Chess</span>Blitz and bullet, and reviewing my mistakes.</li></ul><!-- /render:now -->
             </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div class="card">
-              <div class="timeline-head">
-                <h3>Kings College Chess Tournament</h3>
-                <span class="timeline-date">Feb 1, 2026</span>
-              </div>
-              <p class="timeline-sub">
-                Kings College, Thailand &mdash; 280 competitors
-              </p>
-              <ul class="stat-list">
-                <li>6 games &mdash; 4 wins / 2 losses</li>
-                <li>Faced the national champion of Thailand (loss)</li>
-                <li>Faced 3 FIDE-rated opponents (1 win / 2 losses)</li>
-                <li>Finished 3rd place overall (4/6)</li>
-              </ul>
+            <div>
+              <h3 class="mini-head">What I’m aiming for</h3>
+              <!-- render:next --><ol class="next-list next-list--numbered"><li>Study Computer Science, Mathematics and Physics at A Level</li><li>Study software engineering, computer science or AI at university</li><li>Grow DevFoundy into something sustainable that makes technical education easier to reach</li><li>Keep building things that connect technology with music, theatre and learning</li></ol><!-- /render:next -->
+              <p class="muted">These are goals, not guarantees. I’ll update this as they change.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="goals" class="section">
-        <h2>
-          <span class="tag">08</span
-          ><span class="cmd">Cat <span class="cmd-target">Goals.md</span></span>
-        </h2>
-        <div class="card">
-          <p>
-            Building toward a future in
-            <strong>biomedical and aerospace engineering</strong>, with
-            continued interests in coding and filmmaking.
-          </p>
-        </div>
-      </section>
-
-      <section id="contact" class="section">
-        <h2>
-          <span class="tag">09</span
-          ><span class="cmd">Whois <span class="cmd-target">Kenta</span></span>
-        </h2>
-        <div class="card contact-card">
-          <p>Reach out anytime.</p>
-          <a class="email-link" href="mailto:intouch.k.takizawa@gmail.com"
-            >intouch.k.takizawa@gmail.com</a
-          >
-          <a
-            class="email-link"
-            href="https://github.com/IntouchKtakizawa"
-            target="_blank"
-            rel="noopener noreferrer"
-            >github.com/IntouchKtakizawa</a
-          >
+      <!-- ============================== CONTACT ============================== -->
+      <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-grid">
+          <div>
+            <p class="cue-label"><span>Cue 10</span> Contact</p>
+            <h2 id="contact-title" class="section-title">Say hello</h2>
+            <p class="lede">
+              I’m happy to hear from developers, musicians, theatre people and
+              anyone working on education.
+            </p>
+            <p>
+              If you’re a mentor or a team who would let a student see how you
+              build and ship software, I’d especially like to hear from you.
+            </p>
+          </div>
+          <!-- render:contact --><ul class="contact-list">
+  <li><span class="contact-label">Email</span><a href="mailto:intouch.k.takizawa@gmail.com">intouch.k.takizawa@gmail.com</a></li>
+  <li><span class="contact-label">GitHub</span><a href="https://github.com/IntouchKtakizawa" target="_blank" rel="noopener noreferrer">github.com/IntouchKtakizawa<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+  <li><span class="contact-label">DevFoundy</span><a href="https://devfoundy.github.io/DevFoundy/" target="_blank" rel="noopener noreferrer">devfoundy.github.io/DevFoundy<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+  <li><span class="contact-label">Writing</span><a href="https://devfoundy.github.io/DevFoundy/journal.html" target="_blank" rel="noopener noreferrer">Founder’s journal on DevFoundy<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+</ul><!-- /render:contact -->
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <p>&copy; <span id="year"></span> Intouch Kenta Takizawa</p>
-      <p class="last-updated">Last updated: December 9, 2026</p>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© <span id="year">2026</span> Intouch Kenta Takizawa · Bangkok</p>
+        <p>
+          Last updated <!-- render:updated -->December 2026<!-- /render:updated -->. Designed and
+          built by me with AI coding assistance. No trackers.
+        </p>
+        <p><a href="#top">Back to top ↑</a></p>
+      </div>
     </footer>
 
     <div class="game-widget">
-      <div id="game-panel" class="game-panel" hidden>
+      <div id="game-panel" class="game-panel" role="dialog" aria-labelledby="game-title" hidden>
         <div class="game-panel-header">
-          <span>Kenta's little game</span>
-          <button
-            id="game-close"
-            class="game-close-btn"
-            type="button"
-            aria-label="Close game"
-          >
-            &times;
-          </button>
+          <span id="game-title">Kenta’s little game</span>
+          <button id="game-close" class="game-close-btn" type="button" aria-label="Close game">×</button>
         </div>
         <div class="game-stats">
           <span>Score: <strong id="snake-score">0</strong></span>
           <span>Best: <strong id="snake-best">0</strong></span>
         </div>
-        <canvas id="snake-canvas" width="240" height="240"></canvas>
+        <canvas id="snake-canvas" width="240" height="240" aria-label="Snake game board"></canvas>
         <div class="game-controls">
-          <button id="snake-start" class="game-start-btn" type="button">
-            Start Game
-          </button>
-          <p class="game-hint">Arrow keys or WASD</p>
+          <button id="snake-start" class="btn btn--small" type="button">Start game</button>
+          <p class="game-hint">Arrow keys or WASD · Space to pause</p>
         </div>
-        <div class="game-touch-controls" aria-hidden="true">
-          <button class="game-btn game-btn-up" type="button" data-dir="up">
-            &#8593;
-          </button>
+        <div class="game-touch-controls">
+          <button class="game-btn" type="button" data-dir="up" aria-label="Up">↑</button>
           <div class="game-btn-row">
-            <button class="game-btn" type="button" data-dir="left">
-              &#8592;
-            </button>
-            <button class="game-btn" type="button" data-dir="down">
-              &#8595;
-            </button>
-            <button class="game-btn" type="button" data-dir="right">
-              &#8594;
-            </button>
+            <button class="game-btn" type="button" data-dir="left" aria-label="Left">←</button>
+            <button class="game-btn" type="button" data-dir="down" aria-label="Down">↓</button>
+            <button class="game-btn" type="button" data-dir="right" aria-label="Right">→</button>
           </div>
         </div>
       </div>
-      <button
-        id="game-toggle"
-        class="game-toggle-btn"
-        type="button"
-        aria-expanded="false"
-      >
-        <span aria-hidden="true">&#128013;</span
-        ><span>Kenta's little game</span>
+      <button id="game-toggle" class="game-toggle-btn" type="button" aria-expanded="false" aria-controls="game-panel" aria-label="Kenta’s little game: play Snake">
+        <span class="game-toggle-icon" aria-hidden="true">▚</span><span>Kenta’s little game</span>
       </button>
     </div>
 
