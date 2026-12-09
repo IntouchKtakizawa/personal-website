@@ -1,10 +1,10 @@
 # Kenta Takizawa personal portfolio
 
-Personal portfolio for Intouch Kenta Takizawa, an indie software developer in Bangkok.
+Personal portfolio for Intouch Kenta Takizawa, covering software projects, theatre production, music, chess, and other interests.
 
 [Visit the portfolio](https://kentalabs.vercel.app)
 
-**Stack:** HTML, CSS, and a small JavaScript enhancement. **Status:** personal portfolio; project capabilities and limitations are described in the linked repositories.
+**Stack:** HTML, CSS, and JavaScript for the terminal animation, expandable stories, and Snake game. **Status:** personal portfolio; project capabilities and limitations are described in the linked repositories.
 
 ## Preview
 
@@ -20,6 +20,6 @@ Open **http://localhost:8000**. This example requires Python 3. Check the projec
 
 ## Content
 
-Selected projects link to their own repositories and live interfaces. StageWrite uses a local theory engine; Little World uses local simulation rules. JARVIS and live DebateAI features require their documented model/backend setup. Technologies are project experience, not professional proficiency ratings.
+Selected projects link to their repositories, demos, or public project pages.
 
 This repository is the personal portfolio, separate from the DevFoundry company site.
