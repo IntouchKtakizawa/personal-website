@@ -196,7 +196,7 @@ correct it before merging.
 
 | # | Asset | Note |
 | --- | --- | --- |
-| 24 | Project screenshots in `images/projects/` | Captured from the live apps on 2026-12-09. Sleeve was captured with album art hidden. |
+| 24 | Project screenshots in `images/projects/` | Captured from the live apps on 2026-12-09 and checked by eye: no accounts, usernames or other people visible. Sleeve was captured with album art hidden, which leaves its second hero button as a blank dark box. Recapture it if that bothers you. |
 | 25 | Frontlines image | The game's own key art (`fortresses.png`), not a gameplay screenshot. |
 | 26 | `images/devfoundy-mark.svg` | Copied from the DevFoundy repo (`assets/prints/mark.svg`). |
 | 27 | No theatre or music photos | Earlier production photos were removed in git history and not restored, since they may show other students. Add approved photos if you have them. |
