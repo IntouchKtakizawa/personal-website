@@ -80,7 +80,7 @@ export const projects = [
     stack: ["React", "TypeScript", "Vite", "Web Audio", "PWA", "Vitest"],
     image: { src: "images/projects/stagewrite.webp", alt: "StageWrite Studio's Write screen: a four-chord verse in C major with a play button and tempo control" },
     repo: "https://github.com/IntouchKtakizawa/stagewrite-ai",
-    live: "https://intouchktakizawa.github.io/stagewrite-ai/",
+    live: "https://stagewrite.is-local.org/",
     featured: true,
   },
   {
@@ -127,7 +127,7 @@ export const projects = [
     stack: ["React", "TypeScript", "Zustand", "Dexie", "Supabase", "Vite"],
     image: { src: "images/projects/foundycanvas.webp", alt: "FoundyCanvas showing a product roadmap mind map with task nodes and a details panel" },
     repo: "https://github.com/IntouchKtakizawa/Foundy-Canvas",
-    live: "https://intouchktakizawa.github.io/Foundy-Canvas/",
+    live: "https://foundycanvas.is-a-fullstack.dev/",
     featured: true,
   },
   {
@@ -151,7 +151,7 @@ export const projects = [
     stack: ["React", "TypeScript", "Dexie", "ts-fsrs", "Firebase", "Vite"],
     image: { src: "images/projects/flashcards.webp", alt: "Foundy Flashcards home screen offering Import cards, Create a deck or Try a starter deck" },
     repo: "https://github.com/IntouchKtakizawa/Foundy-Flashcards",
-    live: "https://intouchktakizawa.github.io/Foundy-Flashcards/",
+    live: "https://foundyflashcards.is-local.org/",
     featured: true,
   },
   {
@@ -197,7 +197,7 @@ export const projects = [
     stack: ["React", "TypeScript", "Vite", "Tailwind CSS"],
     image: { src: "images/projects/sleeve.webp", alt: "Sleeve home screen with the headline Music worth remembering and a row of vinyl records" },
     repo: "https://github.com/IntouchKtakizawa/sleeve",
-    live: "https://intouchktakizawa.github.io/sleeve/",
+    live: "https://sleeve.is-local.org/",
     featured: true,
   },
   {
@@ -258,7 +258,7 @@ export const projects = [
       "A mobile-first workout planner for logging sets and tracking progress, with device-local storage and optional calendar scheduling. My first React Native and Expo project.",
     stack: ["React Native", "Expo", "TypeScript"],
     repo: "https://github.com/IntouchKtakizawa/KineticForm",
-    live: "https://intouchktakizawa.github.io/KineticForm/",
+    live: "https://kineticform.is-cool.dev/",
   },
   {
     id: "debateai",
