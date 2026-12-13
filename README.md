@@ -13,89 +13,91 @@ publishing system.**
 
 ## What's on the page
 
-| Cue | Section | Notes |
+| Cue | Section | 3D scene |
 | --- | --- | --- |
-| — | Hero + terminal | Typed roles, `ls ~/kenta` jump links, `now.txt` |
-| 01 | About | Who I am, how I work, quick facts |
-| 02 | Projects | Filterable showcase: StageWrite as flagship, feature grid, compact grid |
-| 03 | DevFoundy | Mission, honest status, DevFoundy Academy, links out |
-| 04 | Beyond the code | Chess results, Be My Eyes, other interests |
-| 05 | Theatre | Cue-sheet timeline, responsibilities, theatre ↔ software |
-| 06 | Music | Originals, live performances, instruments and tools |
-| 07 | Education | Current study, achievements, learning in progress |
-| 08 | Skills | Grouped skills, each linked to the projects that show it (no percentage bars) |
-| 09 | Now & next | What I'm working on and what's coming |
-| 10 | Contact | Public channels only |
+| — | Hero + terminal | Real project screenshots floating on a stage |
+| 01 | About | A studio-clay still life: laptop, guitar, theatre fixture, chess knight, books |
+| 02 | Projects | Exhibition carousel; filters, cards / quick list, and a project dialog |
+| 03 | DevFoundy | Hub and orbiting products with animated flow paths |
+| 04 | Beyond the code | Chessboard you can turn; chess results, Be My Eyes |
+| 05 | Theatre | Miniature stage with a working lighting desk (5 cues, real crossfades) |
+| 06 | Music | Rose-lit studio; optional synthesised sounds, never autoplayed |
+| 07 | Education | Spatial timeline |
+| 08 | Skills | Constellation; pick a skill to see the projects that show it (no percentages) |
+| 09 | Now & next | Separate boards for active and planned work |
+| 10 | Contact | A floating `~/kenta` mark; public channels only |
 
-Also kept from earlier versions: expandable "why" stories, the Snake mini-game, and
-dark ("stage") and light ("score") themes.
+Kept from earlier versions: expandable "why" stories, the Snake mini-game, the
+working terminal and the dark ("stage") and light ("score") themes.
 
-## How it's built
+## How it's built (version 3)
 
-Plain HTML, CSS and JavaScript. There are no frameworks, web fonts, trackers or
-third-party requests at runtime.
+React, TypeScript and Vite. The page is **prerendered to static HTML** at build
+time, so every word, link and control works without JavaScript. A persistent
+React Three Fiber stage then loads behind it. Every section is a scene on one
+long stage, and the camera moves between them as you scroll (native scrolling,
+no hijacking). There are no web fonts, trackers or third-party requests at
+runtime.
+
+| Mode | What you get |
+| --- | --- |
+| Immersive (default) | The 3D stage, on a quality tier picked for your device and adjusted while you browse |
+| Brief (`?mode=brief`) | A fast, dense, recruiter-friendly page with no canvas and no intro |
+| Static (`?quality=static`) | The full page with 2D fallbacks for every scene |
+
+Settings (top right) switch the mode, quality (Auto, Ultra, High, Balanced,
+Low, Static) and theme (stage / score). The site also respects
+`prefers-reduced-motion`.
 
 ```
-index.html          page shell + generated regions
-style.css           design tokens, themes, layout, print
-script.js           theme, nav, typing, stories, filters, Snake
-data/content.mjs    ALL editable content (projects, theatre, music, chess, …)
-scripts/render.mjs  writes content into index.html and checks it
-images/             favicon, OG image, project screenshots
-docs/               overhaul report, QA notes, screenshots (not deployed)
+src/data/        ALL editable content: content.ts (projects, theatre, music, chess, skills…), copy.ts (prose)
+src/sections/    one component per section
+src/components/  header, settings, terminal, lighting console, project dialog, Snake…
+src/three/       the 3D stage: scenes/, cameras/, lighting/, shaders/, performance/
+scripts/         prerender.mjs (build), og-image.mjs (social card)
+tests/           unit/ (Vitest: content honesty, lighting desk, tiers, parity with v2), e2e/ (Playwright)
+docs/            architecture, design system, three.js, performance, accessibility, testing…
+public/          images, favicon, robots.txt, sitemap.xml
 ```
-
-The page still works without JavaScript. Every project and story is visible, and the
-JS-only controls (filters, theme toggle, game) are hidden.
 
 ## Updating content
 
-Content lives in [`data/content.mjs`](data/content.mjs) as plain objects. The rendered
-HTML is committed, so the deployed site needs no build step.
-
-1. Edit `data/content.mjs`. Common changes:
-   - **Add a project:** append to `projects`, set `status` honestly (`live`,
-     `building` or `early`), add an image to `images/projects/` (1280×800 WebP) with
-     real alt text, and only add `repo` / `live` URLs that exist.
-   - **Add a certificate:** change a `learning` item's `kind` from `"study"` to
-     `"certificate"` and add an `evidenceUrl`. Only list it once the certificate exists.
-   - **Add a chess result, show or performance:** append to `chess`, `theatre` or
-     `music.performances`. Use years, not exact dates.
-2. Render, then check:
+1. Edit `src/data/content.ts` or `src/data/copy.ts`.
+   - **Add a project:** append to `projects` and set `status` honestly. Add a
+     card image to `public/images/projects/` (WebP) with real alt text. To show
+     the project in the 3D exhibition, also give it a `screen` with its real
+     pixel size. Only add `repo` / `live` URLs that exist.
+   - **Add a certificate:** change a `learning` item's `kind` to `"certificate"`
+     and add an `evidenceUrl`. Only list it once the certificate exists.
+   - **Add a chess result, show or performance:** append to `chess`, `theatre`
+     or `music.performances`. Use years, not exact dates.
+2. Build and check:
 
    ```sh
-   npm run render   # writes the <!-- render:NAME --> regions in index.html
-   npm run check    # verifies regions are in sync, links, ids, images, spelling
+   npm run build     # typecheck, build, prerender (fails on "DevFoundry")
+   npm test          # content honesty, links, images, parity with v2, logic
+   npm run test:e2e  # browser tests + screenshots (run `npx playwright install` once)
    ```
 
-3. Preview locally (below) and commit `data/content.mjs` together with `index.html`.
-
-Don't hand-edit anything between `<!-- render:NAME -->` and `<!-- /render:NAME -->`,
-because the next render overwrites it. Everything outside those markers is hand-written
-and safe to edit directly.
-
-`npm run check` also fails if "DevFoundry" (misspelled) appears anywhere. The correct
-spelling is **DevFoundy**.
-
-Node 20+ is only needed for `render` / `check`. The site itself has no dependencies.
+The correct spelling is **DevFoundy**; the build fails on the misspelling.
 
 ## Preview
 
 ```sh
-npm run serve        # or: python3 -m http.server 8000
+npm install
+npm run dev       # development, http://localhost:5173
+npm run preview   # the production build, http://localhost:4173
 ```
-
-Open http://localhost:8000.
 
 ## Deployment
 
-Vercel serves the repository as a static site with no build command. `package.json`
-deliberately has no `build` script, so Vercel doesn't try to run one.
-`.vercelignore` keeps `docs/`, `scripts/`, `data/` and tooling files out of the
-deployment.
+Vercel builds the site (`npm run build`, output `dist/`); see `vercel.json`. Push a
+branch to get a preview deployment, and merge into `main` only after review. Rollback,
+headers and caching are covered in [docs/deployment-guide.md](docs/deployment-guide.md).
 
-After changing the domain, update `profile.siteUrl` in `data/content.mjs`, the
-canonical / OG URLs in the `<head>` of `index.html`, `sitemap.xml` and `robots.txt`.
+After changing the domain, update `profile.siteUrl` in `src/data/content.ts`,
+the canonical and OG URLs in `index.html`, and `public/sitemap.xml` and
+`public/robots.txt`.
 
 ## Privacy and honesty rules
 
@@ -111,7 +113,7 @@ These apply to any future edit:
 - DevFoundy is described as a student-run project, not a registered company or
   nonprofit.
 - AI-assisted development is stated openly in the footer and on the projects where
-  it applies.
+  it applies (including this site: see the build notes section).
 
 ## Credits
 

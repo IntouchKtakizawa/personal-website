@@ -15,6 +15,7 @@ declare global {
  */
 export function ContextGuard({ onRestart }: { onRestart: () => void }) {
   const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
 
   useEffect(() => {
     const canvas = gl.domElement;
@@ -36,13 +37,13 @@ export function ContextGuard({ onRestart }: { onRestart: () => void }) {
     window.__stage = {
       loseContext: () => ext?.loseContext(),
       restoreContext: () => ext?.restoreContext(),
-      info: () => ({ ...gl.info.render, memory: { ...gl.info.memory }, programs: gl.info.programs?.length }),
+      info: () => ({ ...gl.info.render, memory: { ...gl.info.memory }, programs: gl.info.programs?.length, camera: camera.position.toArray().map((v) => Math.round(v * 100) / 100) }),
     };
     return () => {
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", restored);
     };
-  }, [gl, onRestart]);
+  }, [gl, camera, onRestart]);
 
   return null;
 }

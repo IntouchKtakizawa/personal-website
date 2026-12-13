@@ -13,14 +13,17 @@ import { Vector3 } from "three";
 // stepping back in a loose arc at different heights, like screens hung in
 // a gallery at varying depths. [x, y, z, rotY, width]
 const LAYOUT: [number, number, number, number, number][] = [
-  [0.2, 1.45, 0.6, -0.06, 2.7], // StageWrite (flagship)
-  [-2.85, 2.35, -1.6, 0.34, 1.7],
-  [3.0, 2.55, -1.9, -0.36, 1.75],
-  [-3.4, 0.75, -0.6, 0.42, 1.45],
-  [3.35, 0.7, -0.4, -0.44, 1.5],
-  [-1.25, 3.45, -3.6, 0.12, 1.6],
-  [1.7, 3.6, -3.9, -0.14, 1.55],
-  [0.05, 0.25, -3.2, 0, 1.5],
+  // x, y, z, rotY, width. Composed for the right-hand stage window: the
+  // flagship centre stage, the rest staggered back into the house so the
+  // left (text) column only ever sees distant, fogged screens.
+  [0, 1.5, 0.4, -0.1, 2.6], // StageWrite (flagship)
+  [-1.85, 2.75, -1.8, 0.28, 1.35],
+  [2.05, 2.8, -2.0, -0.32, 1.4],
+  [-2.05, 0.45, -1.2, 0.32, 1.25],
+  [2.25, 0.4, -1.0, -0.36, 1.3],
+  [-0.7, 3.75, -4.0, 0.08, 1.3],
+  [3.3, 1.65, -4.4, -0.45, 1.35],
+  [-3.4, 1.75, -4.8, 0.4, 1.3],
 ];
 
 const v = new Vector3();

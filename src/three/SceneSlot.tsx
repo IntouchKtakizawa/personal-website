@@ -1,7 +1,7 @@
-import { useMemo, useRef, type ReactNode } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import type { Group } from "three";
-import { live } from "../state/store";
+import { live, store } from "../state/store";
 import { SlotContext, type SlotState } from "./context";
 import { stations } from "./cameras/stations";
 
@@ -22,6 +22,43 @@ export function SceneSlot({ index, children }: { index: number; children: ReactN
     s.visible = d < 1.15;
     if (group.current) group.current.visible = s.visible;
   }, -2);
+
+  // Prewarm: three only compiles shaders for visible objects, so a hidden
+  // scene would stall the first frame it appears. Once the stage is ready,
+  // compile each slot in turn during idle time (staggered by index).
+  const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    if (index === 0) return;
+    let timer = 0;
+    let done = false;
+    const warm = () => {
+      const g = group.current;
+      if (done || !g) return;
+      done = true;
+      const was = g.visible;
+      g.visible = true;
+      // compileAsync collects materials synchronously, so restore at once.
+      gl.compileAsync(g, camera, scene).catch(() => {});
+      g.visible = was;
+    };
+    const schedule = () => {
+      timer = window.setTimeout(() => {
+        const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+        if (ric) ric(warm, { timeout: 2000 });
+        else warm();
+      }, 400 + index * 350);
+    };
+    if (store.get().stage === "ready") schedule();
+    const unsub = store.subscribe(() => {
+      if (!timer && store.get().stage === "ready") schedule();
+    });
+    return () => {
+      unsub();
+      window.clearTimeout(timer);
+    };
+  }, [gl, camera, scene, index]);
 
   return (
     <group ref={group} position={stations[index].origin} visible={index === 0}>
