@@ -1025,124 +1025,160 @@ html[data-stage="on"] .section--music {
   color: var(--term-text);
   border: 1px solid #2b2620;
   border-radius: var(--radius);
-  padding: var(--space-4);
+  padding: clamp(1rem, 0.8rem + 1vw, 1.4rem);
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7);
+  font-size: 0.88rem;
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  max-width: 100%;
 }
 
 .console-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-3);
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
   margin-bottom: var(--space-3);
-  color: #a99a86;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid #2b2620;
+  color: #b8a994;
 }
 
 .console-title {
   color: #f2ad52;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
 }
 
 .console-status {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cue-stack {
   list-style: none;
   display: grid;
-  gap: 4px;
+  gap: 6px;
 }
 
 .cue-btn {
   width: 100%;
   display: grid;
-  grid-template-columns: 2.6rem 1fr auto;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
   font: inherit;
   color: var(--term-text);
   background: #15120f;
   border: 1px solid #2b2620;
-  border-radius: 6px;
-  padding: 0.5rem 0.65rem;
-  min-height: 40px;
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  min-height: 44px;
   text-align: left;
   cursor: pointer;
-  transition: border-color var(--dur-1), background var(--dur-1);
+  transition: border-color var(--dur-1), background var(--dur-1), transform var(--dur-1);
+}
+
+.cue-btn-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cue-btn:hover {
   border-color: #6b5434;
+  background: #1b1612;
 }
 
 .cue-btn[aria-pressed="true"] {
   border-color: #f2ad52;
-  background: #221a10;
+  background: #261c10;
+  box-shadow: inset 3px 0 0 #f2ad52;
 }
 
 .cue-btn:focus-visible,
 .go-btn:focus-visible,
 .fade-control input:focus-visible {
-  outline-color: #f2ad52;
+  outline: 2px solid #f2ad52;
+  outline-offset: 2px;
 }
 
 .cue-btn-num {
   color: #f2ad52;
+  font-weight: 700;
 }
 
 .cue-swatch {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
 }
 
+/* Transport: crossfade control and the GO key sit on their own row, apart
+   from the cue list, so the one primary action is unmistakable. */
 .console-row {
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
   gap: var(--space-4);
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid #2b2620;
 }
 
 .fade-control {
-  flex: 1;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  color: #b8a994;
+}
+
+.fade-label {
   display: flex;
-  align-items: center;
+  justify-content: space-between;
+  align-items: baseline;
   gap: var(--space-3);
-  color: #a99a86;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.fade-label output {
+  color: var(--term-text);
+  font-weight: 700;
 }
 
 .fade-control input {
-  flex: 1;
+  width: 100%;
+  min-height: 28px;
   accent-color: #f2ad52;
-}
-
-.fade-control output {
-  min-width: 3.2em;
-  text-align: right;
-  color: var(--term-text);
 }
 
 .go-btn {
   display: grid;
   justify-items: center;
+  align-content: center;
+  gap: 2px;
   font: inherit;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.1em;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.14em;
   color: #1b1306;
-  background: #f2ad52;
+  background: linear-gradient(#ffc874, #f2ad52);
   border: 0;
-  border-radius: 8px;
-  padding: 0.45rem 1.4rem 0.35rem;
-  min-height: 48px;
+  border-radius: 10px;
+  padding: 0.55rem 1.6rem 0.5rem;
+  min-width: 6.5rem;
+  min-height: 60px;
   cursor: pointer;
-  box-shadow: 0 6px 0 #8a5a1c;
-  transition: transform 80ms, box-shadow 80ms;
+  box-shadow: 0 6px 0 #8a5a1c, 0 14px 24px -10px rgba(242, 173, 82, 0.55);
+  transition: transform 80ms, box-shadow 80ms, filter 120ms;
+}
+
+.go-btn:hover {
+  filter: brightness(1.06);
 }
 
 .go-btn:active {
@@ -1151,13 +1187,13 @@ html[data-stage="on"] .section--music {
 }
 
 .go-next {
-  font-size: 0.6rem;
+  font-size: 0.66rem;
   letter-spacing: 0.06em;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .fade-bar {
-  height: 2px;
+  height: 3px;
   margin-top: var(--space-4);
   background: #2b2620;
   border-radius: 2px;
@@ -1170,6 +1206,16 @@ html[data-stage="on"] .section--music {
   background: #f2ad52;
   transform-origin: left;
   transform: scaleX(1);
+}
+
+@media (max-width: 420px) {
+  .console-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .go-btn {
+    width: 100%;
+    flex-direction: row;
+  }
 }
 
 .console-desc {
@@ -1354,6 +1400,43 @@ html[data-stage="on"] .section--music {
 
 .dash-tag--planned {
   color: var(--amber);
+}
+
+/* The two plates sit under the heading, in the copy column, so the HTML and
+   the 3D boards beside them read as one composition. */
+.section--now .now-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.section--now .dash {
+  padding: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+}
+
+.section--now .now-list li {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  padding: var(--space-2) 0;
+  font-size: 0.97rem;
+}
+
+.section--now .next-list--numbered li {
+  margin-bottom: var(--space-2);
+}
+
+html[data-stage="on"] .section--now .scene-band {
+  min-height: min(80vh, 760px);
+}
+
+/* Narrow screens: no 3D boards, just the stacked plates. */
+@media (max-width: 700px) {
+  html[data-stage="on"] .section--now .stage-window {
+    display: none;
+  }
+  html[data-stage="on"] .section--now .scene-band {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---------------------------------------------------------------- contact + notes */
@@ -1634,17 +1717,35 @@ html[data-mode="brief"] .scene-index {
   }
 }
 
+/* Theatre on narrow screens: heading, then the stage, then the console
+   beneath it, so the stage stays in view while the cues are used. */
+@media (max-width: 1020px) {
+  html[data-stage="on"] .section--theatre .scene-band {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  html[data-stage="on"] .section--theatre .scene-copy {
+    display: contents;
+    background: none;
+    padding: 0;
+    margin: 0;
+  }
+  html[data-stage="on"] .section--theatre .theatre-intro,
+  html[data-stage="on"] .section--theatre .theatre-desk {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-radius: var(--radius-l);
+    padding: var(--space-4);
+  }
+  html[data-stage="on"] .section--theatre .theatre-intro { order: 1; }
+  html[data-stage="on"] .section--theatre .stage-window { order: 2; width: 100%; min-height: clamp(280px, 46svh, 520px); }
+  html[data-stage="on"] .section--theatre .theatre-desk { order: 3; }
+  html[data-stage="on"] .section--theatre .console { margin-top: 0; }
+}
+
 @media (max-width: 760px) {
   .header-tools .settings-mode {
     display: none;
-  }
-
-  .console-row {
-    flex-wrap: wrap;
-  }
-
-  .go-btn {
-    flex: 1;
   }
 
   .stage-controls {
@@ -1693,4 +1794,201 @@ html[data-mode="brief"] .scene-index {
 /* WCAG 2.5.8: give the fade slider a 24 px tall hit area. */
 .fade-control input[type="range"] {
   min-height: 24px;
+}
+
+/* ---------------------------------------------------------------- project cards (v3.1)
+   One consistent anatomy: media, then status / category, title, summary,
+   a pinned footer with the stack and the actions. Footers align across a
+   row however long the summaries are. */
+
+.work-body--cards .project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  align-items: stretch;
+}
+
+.work-body--cards .project-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+.work-body--cards .project:not(.project--compact) {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-raised) 92%, var(--accent) 8%), var(--bg-raised) 38%);
+  transition: border-color var(--dur-2, 0.2s) var(--ease), transform var(--dur-2, 0.2s) var(--ease), box-shadow var(--dur-2, 0.2s) var(--ease);
+}
+
+html[data-stage="on"] .work-body--cards .project:not(.project--compact) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--plate-bg) 90%, var(--accent) 10%), var(--plate-bg) 40%);
+}
+
+.work-body--cards .project:not(.project--compact):hover,
+.work-body--cards .project:not(.project--compact):focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work-body--cards .project:not(.project--compact):hover {
+    transform: translateY(-2px);
+  }
+  .project-media img {
+    transition: transform 0.5s var(--ease);
+  }
+  .project:hover .project-media img {
+    transform: scale(1.025);
+  }
+}
+
+.project-media {
+  position: relative;
+}
+
+.project-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background: linear-gradient(to top, color-mix(in srgb, var(--bg-raised) 70%, transparent), transparent);
+  pointer-events: none;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
+  gap: var(--space-3);
+}
+
+.project--compact .project-body {
+  gap: var(--space-2);
+}
+
+.project-meta {
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.status {
+  max-width: 100%;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.project-cats {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.project-title {
+  margin: 0;
+  font-size: clamp(1.4rem, 1.15rem + 0.6vw, 1.7rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.project-summary,
+.why-line {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.work-body--cards .project-foot {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.work-body--cards .project-foot .stack {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.work-body--cards .project-foot .stack li {
+  font-size: 0.76rem;
+  padding: 0.18rem 0.55rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.work-body--cards .project-actions {
+  margin-top: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+  gap: var(--space-2);
+}
+
+.work-body--cards .project-actions .project-links {
+  display: contents;
+}
+
+.work-body--cards .project-actions .btn {
+  min-height: 44px;
+}
+
+.work-body--cards .project-actions .project-note {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.project .btn:focus-visible,
+.project .story-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .work-body--cards .project-actions .btn {
+    flex: 1 1 calc(50% - var(--space-2));
+    justify-content: center;
+  }
+}
+
+.project-body > .story-toggle,
+.project-body > details,
+.project-body > .story {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+/* Quick list: the footer wrapper steps aside so stack and actions are grid children of the row again. */
+.work-body--list .project-foot {
+  display: contents;
+}
+
+@media (min-width: 761px) {
+  .work-body--list .project-body {
+    grid-template-columns: minmax(13rem, 0.34fr) minmax(0, 1fr) minmax(0, 24rem);
+  }
+}
+
+/* A long project note wraps inside the actions column instead of squeezing the summary. */
+.work-body--list .project-actions {
+  min-width: 0;
+}
+
+.work-body--list .project-actions .project-note {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.work-body--list .project-title {
+  font-size: 1.25rem;
 }

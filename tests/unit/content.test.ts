@@ -75,3 +75,13 @@ describe("content integrity", () => {
     expect(new Set(sections.map((s) => s.id)).size).toBe(11);
   });
 });
+
+import { next } from "../../src/data/content";
+import { nextLabels } from "../../src/data/nowLabels";
+
+describe("3D board labels", () => {
+  it("has one short heading per planned goal, short enough for a board tile", () => {
+    expect(nextLabels).toHaveLength(next.length);
+    for (const l of nextLabels) expect(l.length).toBeLessThanOrEqual(14);
+  });
+});

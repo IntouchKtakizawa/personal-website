@@ -51,6 +51,7 @@ export function ProjectCard({ p, hidden }: { p: Project; hidden?: boolean }) {
             {isFeature && <ProjectFacts p={p} />}
           </Story>
         )}
+        <div className="project-foot">
         <Stack items={p.stack} />
         <div className="project-actions">
           {shotOf(p) && (
@@ -64,6 +65,7 @@ export function ProjectCard({ p, hidden }: { p: Project; hidden?: boolean }) {
             </button>
           )}
           <ProjectLinks p={p} />
+        </div>
         </div>
       </div>
     </article>

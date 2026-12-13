@@ -30,7 +30,7 @@ const defs: Record<SectionId, Omit<Station, "origin">> = {
   music: { eye: [-2.88, 3.31, 14.05], look: [0.2, 1.15, 0], fov: 32, mood: 2 },
   education: { eye: [5.2, 2.6, 11.49], look: [-0.55, 1.1, 0], fov: 32, mood: 0 },
   skills: { eye: [0, 1.4, 11.76], look: [0, 1.4, 0], fov: 34, mood: 0 },
-  now: { eye: [-2.03, 2.01, 10.26], look: [0, 1.2, 0], fov: 32, mood: 0 },
+  now: { eye: [-1.2, 2.5, 17.2], look: [0, 2.15, 0], fov: 32, mood: 0 },
   contact: { eye: [0, 1.4, 7.2], look: [0, 1.3, 0], fov: 30, mood: 0 },
 };
 

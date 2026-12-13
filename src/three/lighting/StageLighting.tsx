@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
-import { Color, DirectionalLight, Fog, HemisphereLight, MathUtils, Object3D } from "three";
+import { Color, DirectionalLight, Fog, HemisphereLight, MathUtils, Object3D, PointLight } from "three";
+import { theatreFill } from "./theatreFill";
 import { live } from "../../state/store";
 import { usePalette, useBudget } from "../context";
-import { stations } from "../cameras/stations";
+import { stationIndex, stations } from "../cameras/stations";
 import { useUi } from "../../hooks/useStore";
 
 /** Mood weight (0..1) for one mood at the current scroll position. */
@@ -28,8 +29,12 @@ export function StageLighting() {
   const budget = useBudget();
   const theme = useUi((s) => s.theme);
   const scene = useThree((s) => s.scene);
+  const gl = useThree((s) => s.gl);
   const key = useRef<DirectionalLight>(null);
+  const shadowState = useRef({ station: -1, n: 0 });
   const hemi = useRef<HemisphereLight>(null);
+  const fill = useRef<PointLight>(null);
+  const theatreOrigin = stations[stationIndex("theatre")].origin;
   const target = useMemo(() => new Object3D(), []);
   const bg = useMemo(() => new Color(), []);
   const fog = useMemo(() => new Fog("#12110f", 16, 62), []);
@@ -46,6 +51,19 @@ export function StageLighting() {
     };
   }, [scene, target, fog, bg]);
 
+  // The shadow map is redrawn on demand, not every frame: it is a second pass
+  // over every shadow caster. It refreshes when the key light moves to a new
+  // station and every `shadowEvery` frames after that (animated casters stay
+  // convincing; static ones cost nothing).
+  const shadowEvery = budget.shadowMapSize >= 1024 ? 1 : 3;
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = true;
+    return () => {
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl]);
+
   useFrame(() => {
     const theatre = moodWeight(1);
     const music = moodWeight(2);
@@ -59,6 +77,12 @@ export function StageLighting() {
 
     const i = MathUtils.clamp(Math.round(live.scroll), 0, stations.length - 1);
     const o = stations[i].origin;
+    const sh = shadowState.current;
+    if (i !== sh.station || ++sh.n >= shadowEvery) {
+      gl.shadowMap.needsUpdate = true;
+      sh.station = i;
+      sh.n = 0;
+    }
     if (key.current) {
       key.current.position.set(o[0] + 6, o[1] + 10, o[2] + 7);
       target.position.set(o[0], o[1], o[2]);
@@ -72,11 +96,17 @@ export function StageLighting() {
       hemi.current.intensity = palette.fillIntensity * (1 - darkHouse * 0.7);
     }
     scene.environmentIntensity = palette.envIntensity * (1 - darkHouse * 0.6);
+    if (fill.current) {
+      fill.current.color.copy(theatreFill.color);
+      fill.current.intensity = theatreFill.intensity;
+    }
   });
 
   return (
     <>
       <hemisphereLight ref={hemi} />
+      {/* Always present (intensity 0 away from the Theatre) so the light count, and with it every shader program, never changes. */}
+      <pointLight ref={fill} position={[theatreOrigin[0], theatreOrigin[1] + 3.2, theatreOrigin[2] + 4.4]} distance={14} decay={2} intensity={0} />
       <directionalLight
         ref={key}
         castShadow={budget.shadows}

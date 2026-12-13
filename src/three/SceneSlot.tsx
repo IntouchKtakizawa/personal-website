@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { Group } from "three";
 import { live, store } from "../state/store";
@@ -15,12 +15,31 @@ export function SceneSlot({ index, children }: { index: number; children: ReactN
   const state = useRef<SlotState>({ visible: index === 0, weight: index === 0 ? 1 : 0, index });
   const value = useMemo(() => state, []);
 
+  // Slots other than the first start hidden: prune them from matrix updates
+  // from the first frame, not only after their first visible → hidden change.
+  useLayoutEffect(() => {
+    if (group.current && index !== 0) group.current.matrixWorldAutoUpdate = false;
+  }, [index]);
+
   useFrame(() => {
     const d = Math.abs(live.scroll - index);
     const s = state.current;
     s.weight = Math.max(0, 1 - d);
-    s.visible = d < 1.15;
-    if (group.current) group.current.visible = s.visible;
+    // A slot is live only while the camera is travelling to or from it. Parked
+    // on a station, the neighbours (exactly 1.0 away) are off: their draw
+    // calls and shadow casters were pure cost, hidden by fog.
+    const visible = d < 0.999;
+    const g = group.current;
+    if (g) {
+      if (visible !== s.visible) {
+        g.visible = visible;
+        // Hidden subtrees skip updateMatrixWorld entirely (three prunes at a
+        // child whose matrixWorldAutoUpdate is false). Refresh once on return.
+        g.matrixWorldAutoUpdate = visible;
+        if (visible) g.updateMatrixWorld(true);
+      }
+    }
+    s.visible = visible;
   }, -2);
 
   // Prewarm: three only compiles shaders for visible objects, so a hidden

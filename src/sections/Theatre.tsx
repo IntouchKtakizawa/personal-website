@@ -14,6 +14,7 @@ export function Theatre() {
       className="section--theatre"
       head={
         <>
+          <div className="theatre-intro">
           <CueLabel id="theatre" />
           <h2 id="theatre-title" className="section-title">
             {tc.title}
@@ -21,11 +22,14 @@ export function Theatre() {
           <p className="section-intro">
             <Rich text={tc.intro} />
           </p>
-          <LightingConsole />
-          <p className="console-note muted">
-            A working model of a lighting desk: each cue sets every fixture’s level, colour and focus, and GO crossfades
-            between them. The looks are examples, not recreations of a real show.
-          </p>
+          </div>
+          <div className="theatre-desk">
+            <LightingConsole />
+            <p className="console-note muted">
+              A working model of a lighting desk: each cue sets every fixture’s level, colour and focus, and GO crossfades
+              between them. The looks are examples, not recreations of a real show.
+            </p>
+          </div>
         </>
       }
       stage={{ label: "Miniature stage", fallback: <TheatreFallback />, tall: true }}

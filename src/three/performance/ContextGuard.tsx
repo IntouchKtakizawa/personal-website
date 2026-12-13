@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import { Box3, Vector3 } from "three";
-import { store } from "../../state/store";
+import { live, store } from "../../state/store";
 import { STATION_SPACING } from "../cameras/stations";
 
 declare global {
   interface Window {
-    __stage?: { loseContext: () => void; restoreContext: () => void; info: () => unknown; bounds: (index: number) => unknown };
+    __stage?: { loseContext: () => void; restoreContext: () => void; info: () => unknown; stats: () => unknown; bounds: (index: number) => unknown };
   }
 }
 
@@ -61,7 +61,28 @@ export function ContextGuard({ onRestart }: { onRestart: () => void }) {
         }
         return { x0: Math.round(x0), x1: Math.round(x1), y0: Math.round(y0), y1: Math.round(y1) };
       },
-      info: () => ({ ...gl.info.render, memory: { ...gl.info.memory }, programs: gl.info.programs?.length, camera: camera.position.toArray().map((v) => Math.round(v * 100) / 100) }),
+      // Visible-scene census for profiling: what the renderer is really asked
+      // to draw (gl.info resets between post-processing passes).
+      stats: () => {
+        let meshes = 0, instanced = 0, tris = 0, transparent = 0, lights = 0, shadowCasters = 0;
+        const geos = new Set<unknown>(), mats = new Set<unknown>();
+        scene.traverseVisible((o) => {
+          const m = o as unknown as { isMesh?: boolean; isLight?: boolean; isInstancedMesh?: boolean; count?: number; castShadow?: boolean; geometry?: { index?: { count: number }; attributes: { position: { count: number } } }; material?: { transparent?: boolean } };
+          if (m.isLight) lights++;
+          if (!m.isMesh || !m.geometry) return;
+          meshes++;
+          if (m.castShadow) shadowCasters++;
+          geos.add(m.geometry);
+          mats.add(m.material);
+          if (m.material?.transparent) transparent++;
+          const verts = m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count;
+          const n = m.isInstancedMesh ? m.count ?? 1 : 1;
+          if (m.isInstancedMesh) instanced++;
+          tris += (verts / 3) * n;
+        });
+        return { meshes, instanced, tris: Math.round(tris), transparent, lights, shadowCasters, geometries: geos.size, materials: mats.size };
+      },
+      info: () => ({ scroll: live.scroll, ...gl.info.render, memory: { ...gl.info.memory }, programs: gl.info.programs?.length, camera: camera.position.toArray().map((v) => Math.round(v * 100) / 100) }),
     };
     return () => {
       canvas.removeEventListener("webglcontextlost", lost);
