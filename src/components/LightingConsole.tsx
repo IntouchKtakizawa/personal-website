@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { lightingCues } from "../data/lightingCues";
 import { desk, rgbToHex } from "../animations/lightingDesk";
 import { store } from "../state/store";
@@ -14,6 +14,7 @@ export function LightingConsole() {
   const fade = useUi((s) => s.theatreFade);
   const barRef = useRef<HTMLSpanElement>(null);
   const [fading, setFading] = useState(false);
+  const fadeId = useId();
 
   const fire = (i: number) => {
     const now = performance.now();
@@ -60,9 +61,13 @@ export function LightingConsole() {
         ))}
       </ol>
       <div className="console-row">
-        <label className="fade-control">
-          <span>Fade</span>
+        <div className="fade-control">
+          <div className="fade-label">
+            <label htmlFor={fadeId}>Crossfade time</label>
+            <output htmlFor={fadeId}>{fade.toFixed(1)}s</output>
+          </div>
           <input
+            id={fadeId}
             type="range"
             min={0}
             max={6}
@@ -71,8 +76,7 @@ export function LightingConsole() {
             onChange={(e) => store.set({ theatreFade: Number(e.target.value) })}
             aria-valuetext={`${fade} seconds`}
           />
-          <output>{fade.toFixed(1)}s</output>
-        </label>
+        </div>
         <button type="button" className="go-btn" onClick={() => fire(nextIndex)}>
           GO<span className="sr-only">: fire {lightingCues[nextIndex].number}, {lightingCues[nextIndex].name}</span>
           <span className="go-next" aria-hidden="true">
@@ -80,7 +84,7 @@ export function LightingConsole() {
           </span>
         </button>
       </div>
-      <div className="fade-bar" aria-hidden="true">
+      <div className="fade-bar" aria-hidden="true" title="Crossfade progress">
         <span ref={barRef} />
       </div>
       <p className="console-desc">{current.description}</p>

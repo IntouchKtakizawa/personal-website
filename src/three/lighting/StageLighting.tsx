@@ -28,7 +28,9 @@ export function StageLighting() {
   const budget = useBudget();
   const theme = useUi((s) => s.theme);
   const scene = useThree((s) => s.scene);
+  const gl = useThree((s) => s.gl);
   const key = useRef<DirectionalLight>(null);
+  const shadowState = useRef({ station: -1, n: 0 });
   const hemi = useRef<HemisphereLight>(null);
   const target = useMemo(() => new Object3D(), []);
   const bg = useMemo(() => new Color(), []);
@@ -46,6 +48,19 @@ export function StageLighting() {
     };
   }, [scene, target, fog, bg]);
 
+  // The shadow map is redrawn on demand, not every frame: it is a second pass
+  // over every shadow caster. It refreshes when the key light moves to a new
+  // station and every `shadowEvery` frames after that (animated casters stay
+  // convincing; static ones cost nothing).
+  const shadowEvery = budget.shadowMapSize >= 1024 ? 1 : 3;
+  useEffect(() => {
+    gl.shadowMap.autoUpdate = false;
+    gl.shadowMap.needsUpdate = true;
+    return () => {
+      gl.shadowMap.autoUpdate = true;
+    };
+  }, [gl]);
+
   useFrame(() => {
     const theatre = moodWeight(1);
     const music = moodWeight(2);
@@ -59,6 +74,12 @@ export function StageLighting() {
 
     const i = MathUtils.clamp(Math.round(live.scroll), 0, stations.length - 1);
     const o = stations[i].origin;
+    const sh = shadowState.current;
+    if (i !== sh.station || ++sh.n >= shadowEvery) {
+      gl.shadowMap.needsUpdate = true;
+      sh.station = i;
+      sh.n = 0;
+    }
     if (key.current) {
       key.current.position.set(o[0] + 6, o[1] + 10, o[2] + 7);
       target.position.set(o[0], o[1], o[2]);

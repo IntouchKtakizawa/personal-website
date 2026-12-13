@@ -14,6 +14,7 @@ import {
   Group,
   Mesh,
   MeshBasicMaterial,
+  PointLight,
   MeshStandardMaterial,
   PlaneGeometry,
   Quaternion,
@@ -172,6 +173,8 @@ export default function TheatreScene() {
   const beamRefs = useRef<(Mesh | null)[]>([]);
   const headRefs = useRef<(Group | null)[]>([]);
   const performerRef = useRef<Group>(null);
+  const fillRef = useRef<PointLight>(null);
+  const fillColor = useMemo(() => new Color(), []);
   const q = useMemo(() => new Quaternion(), []);
   const dir = useMemo(() => new Vector3(), []);
   const from = useMemo(() => new Vector3(), []);
@@ -186,7 +189,7 @@ export default function TheatreScene() {
     setFromDesk(deck.uniforms.uWash.value, look.wash.color, look.wash.level * 0.55);
     cyc.uniforms.uWash.value.copy(deck.uniforms.uWash.value);
     setFromDesk(cyc.uniforms.uCyc.value, look.cyc.color, look.cyc.level);
-    deck.uniforms.uAmbient.value = light ? 0.2 : 0.1;
+    deck.uniforms.uAmbient.value = light ? 0.22 : 0.17;
     setFromDesk(footlights.color, look.wash.color, 0.15 + look.wash.level * 1.4);
 
     perfLight.copy(deck.uniforms.uWash.value).multiplyScalar(0.25);
@@ -228,6 +231,23 @@ export default function TheatreScene() {
     }
     performer.emissive.copy(perfLight);
 
+    // One soft light in front of the proscenium takes the colour of the
+    // current look, so drapes, arch, chair and performer respond to every
+    // cue and the set keeps depth even in dim looks. Cheap: no shadows.
+    const fill = fillRef.current;
+    if (fill) {
+      fillColor.copy(deck.uniforms.uWash.value);
+      let total = look.wash.level;
+      for (let i = 0; i < MAX_FIXTURES; i++) {
+        const f = look.fixtures[i];
+        fillColor.add(setFromDesk(tmpColor, f.color, f.level * 0.16));
+        total += f.level * 0.25;
+      }
+      const m = Math.max(fillColor.r, fillColor.g, fillColor.b, 1e-3);
+      fill.color.copy(fillColor).multiplyScalar(1 / m);
+      fill.intensity = (light ? 5 : 9) * Math.min(1.6, 0.25 + total) + 1.5;
+    }
+
     const p = performerRef.current;
     if (p && !reduced) p.rotation.y = Math.sin(t * 0.35) * 0.18;
   });
@@ -240,6 +260,7 @@ export default function TheatreScene() {
 
   return (
     <group>
+      <pointLight ref={fillRef} position={[0, 3.2, 4.4]} distance={14} decay={2} intensity={6} />
       {/* Stage deck: riser, then the lit floor surface on top */}
       <RoundedBox args={[DECK_W + 0.3, DECK_TOP, DECK_D + 0.2]} radius={0.03} smoothness={2} position={[0, DECK_TOP / 2 - 0.005, DECK_Z]} receiveShadow castShadow={budget.shadows}>
         <meshStandardMaterial color={spec.frame} roughness={0.7} />

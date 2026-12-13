@@ -14,6 +14,7 @@ import { HeroScene } from "./scenes/hero/HeroScene";
 import { ExhibitionScene } from "./scenes/exhibition/ExhibitionScene";
 import { Governor } from "./performance/Governor";
 import { ContextGuard } from "./performance/ContextGuard";
+import { FrameDriver } from "./performance/FrameDriver";
 import { LoadTracker } from "./transitions/LoadTracker";
 import { PostFX } from "./performance/PostFX";
 import { disposeTextures } from "./objects/textures";
@@ -67,7 +68,9 @@ export default function Stage({ onRestart }: { onRestart: () => void }) {
       shadows={budget.shadows ? "percentage" : false}
       gl={{ antialias: budget.antialias, powerPreference: "high-performance", alpha: false, stencil: false }}
       camera={{ fov: 34, near: 0.1, far: 160, position: [0, 3, 18] }}
-      frameloop={reduced ? "demand" : "always"}
+      // On demand in both cases: reduced motion redraws only on scroll/state
+      // changes, otherwise FrameDriver paces full-rate vs idle frames.
+      frameloop="demand"
       eventSource={document.getElementById("root")!}
       eventPrefix="client"
       onCreated={({ gl }) => {
@@ -77,7 +80,7 @@ export default function Stage({ onRestart }: { onRestart: () => void }) {
     >
       <StageContext.Provider value={ctx}>
         <PaletteDriver palette={palette} reduced={reduced} />
-        {reduced && <DemandInvalidator />}
+        {reduced ? <DemandInvalidator /> : <FrameDriver />}
         <CameraRig />
         <StageLighting />
         <Floor />

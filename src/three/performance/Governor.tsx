@@ -1,9 +1,10 @@
 import { PerformanceMonitor } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { live, store } from "../../state/store";
 import { adaptTier } from "../../state/preferences";
-import { stepDown, stepUp, TIERS } from "./tiers";
+import { TIERS } from "./tiers";
+import { decide, initialPolicy, type MonitorEvent, type PolicyState } from "./tierPolicy";
 
 /**
  * Watches sustained frame rate and moves the quality tier: down quickly when
@@ -13,6 +14,15 @@ import { stepDown, stepUp, TIERS } from "./tiers";
  */
 export function Governor() {
   const setDpr = useThree((s) => s.setDpr);
+  const policy = useRef<PolicyState>(initialPolicy(performance.now()));
+  const apply = (event: MonitorEvent) => {
+    const { tier, tierChoice } = store.get();
+    if (tierChoice !== "auto") return;
+    const d = decide(event, tier, policy.current, performance.now());
+    if (!d) return;
+    policy.current = d.state;
+    adaptTier(d.tier);
+  };
 
   useEffect(() => {
     // Pause rendering work while the tab is hidden (the browser also throttles
@@ -38,17 +48,9 @@ export function Governor() {
         const cap = Math.min(hi, window.devicePixelRatio || 1);
         setDpr(Math.max(lo, lo + (cap - lo) * factor));
       }}
-      onDecline={() => {
-        const tier = store.get().tier;
-        if (store.get().tierChoice === "auto" && tier !== "low") adaptTier(stepDown(tier));
-      }}
-      onIncline={() => {
-        const tier = store.get().tier;
-        if (store.get().tierChoice === "auto" && tier !== "ultra") adaptTier(stepUp(tier, "ultra"));
-      }}
-      onFallback={() => {
-        if (store.get().tierChoice === "auto") adaptTier("low");
-      }}
+      onDecline={() => apply("decline")}
+      onIncline={() => apply("incline")}
+      onFallback={() => apply("fallback")}
     />
   );
 }

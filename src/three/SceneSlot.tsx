@@ -19,8 +19,21 @@ export function SceneSlot({ index, children }: { index: number; children: ReactN
     const d = Math.abs(live.scroll - index);
     const s = state.current;
     s.weight = Math.max(0, 1 - d);
-    s.visible = d < 1.15;
-    if (group.current) group.current.visible = s.visible;
+    // A slot is live only while the camera is travelling to or from it. Parked
+    // on a station, the neighbours (exactly 1.0 away) are off: their draw
+    // calls and shadow casters were pure cost, hidden by fog.
+    const visible = d < 0.999;
+    const g = group.current;
+    if (g) {
+      if (visible !== s.visible) {
+        g.visible = visible;
+        // Hidden subtrees skip updateMatrixWorld entirely (three prunes at a
+        // child whose matrixWorldAutoUpdate is false). Refresh once on return.
+        g.matrixWorldAutoUpdate = visible;
+        if (visible) g.updateMatrixWorld(true);
+      }
+    }
+    s.visible = visible;
   }, -2);
 
   // Prewarm: three only compiles shaders for visible objects, so a hidden
