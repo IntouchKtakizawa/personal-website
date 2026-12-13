@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { settle, stageRunning, trackErrors } from "./helpers";
 
+// The 3D stage canvas (the Snake game has its own canvas).
+const STAGE_CANVAS = "canvas:not([aria-label='Snake game board'])";
+
 test.describe("interface", () => {
   test("nav jumps to sections and marks the active one", async ({ page }) => {
     await page.goto("/");
@@ -13,7 +16,7 @@ test.describe("interface", () => {
   test("project filters narrow the list and announce it", async ({ page }) => {
     await page.goto("/#work");
     await settle(page);
-    const cards = page.locator("#work article");
+    const cards = page.locator("#work article:visible");
     const all = await cards.count();
     await page.getByRole("group", { name: "Filter projects by category" }).getByRole("button", { name: "Game dev" }).click();
     await expect.poll(async () => cards.count()).toBeLessThan(all);
@@ -59,14 +62,14 @@ test.describe("fallbacks", () => {
     await page.goto("/?mode=brief");
     await expect(page.locator(".intro")).toHaveCount(0);
     await page.waitForTimeout(1500);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator(STAGE_CANVAS)).toHaveCount(0);
     await expect(page.locator("#work")).toContainText("StageWrite");
   });
 
   test("Static quality keeps the 2D fallbacks", async ({ page }) => {
     await page.goto("/?quality=static");
     await settle(page);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator(STAGE_CANVAS)).toHaveCount(0);
     await expect(page.locator(".theatre-svg")).toBeVisible();
   });
 
@@ -81,7 +84,7 @@ test.describe("fallbacks", () => {
     const errors = trackErrors(page);
     await page.goto("/");
     await settle(page);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    await expect(page.locator(STAGE_CANVAS)).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.dataset.stage)).not.toBe("on");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(errors.filter((e) => !/WebGL/i.test(e))).toEqual([]);

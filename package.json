@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "og": "node scripts/og-image.mjs"
+    "og": "node scripts/og-image.mjs",
+    "perf": "node scripts/perf.mjs --channel chrome --headed"
   },
   "engines": {
     "node": ">=20"

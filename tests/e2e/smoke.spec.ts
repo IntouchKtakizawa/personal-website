@@ -27,6 +27,6 @@ test("ships JSON-LD and real content without JavaScript", async ({ browser }) =>
   expect(JSON.parse(ld ?? "{}")["@context"]).toBe("https://schema.org");
   await expect(page.locator("#work")).toContainText("StageWrite");
   await expect(page.locator("#contact")).toBeVisible();
-  await expect(page.locator(".intro")).toHaveCount(0);
+  await expect(page.locator(".intro")).toBeHidden(); // never shown without JS
   await ctx.close();
 });

@@ -3,36 +3,24 @@
 //
 //   npm run build && npm run og
 //
-// Starts `vite preview` on a spare port, waits for the stage to render and
-// the screenshots to fade in, captures, and stops the server.
-import { spawn } from "node:child_process";
+// Uses (or starts) `vite preview`, waits for the stage to render and the
+// screenshots to fade in, then captures. PW_CHANNEL=chrome uses installed Chrome.
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+import { previewServer } from "./preview-server.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const port = 4179;
-const server = spawn("npx", ["vite", "preview", "--port", String(port), "--strictPort"], { cwd: root, stdio: "ignore" });
 
-async function waitForServer() {
-  for (let i = 0; i < 60; i++) {
-    try {
-      const r = await fetch(`http://localhost:${port}/`);
-      if (r.ok) return;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 250));
-  }
-  throw new Error("preview server did not start");
-}
-
+const server = await previewServer(root);
 try {
-  await waitForServer();
-  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const channel = process.env.PW_CHANNEL;
+  const browser = await chromium.launch(channel ? { channel } : { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await page.addInitScript(() => {
     localStorage.setItem("theme", "dark");
     localStorage.setItem("quality", "high");
   });
-  await page.goto(`http://localhost:${port}/`);
+  await page.goto(`${server.url}/`);
   await page.waitForFunction(() => !document.documentElement.classList.contains("intro-on"), null, { timeout: 30000 });
   await page.waitForFunction(() => window.__stage && window.__stage.info().frame > 30, null, { timeout: 60000 });
   // Hide UI chrome that doesn't belong on a card.
@@ -43,5 +31,5 @@ try {
   await browser.close();
   console.log("wrote public/images/og.jpg");
 } finally {
-  server.kill();
+  server.stop();
 }

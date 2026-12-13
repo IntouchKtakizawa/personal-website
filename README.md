@@ -76,7 +76,7 @@ public/          images, favicon, robots.txt, sitemap.xml
    ```sh
    npm run build     # typecheck, build, prerender (fails on "DevFoundry")
    npm test          # content honesty, links, images, parity with v2, logic
-   npm run test:e2e  # browser tests + screenshots (run `npx playwright install` once)
+   npm run test:e2e  # browser tests + screenshots (PW_CHANNEL=chrome uses installed Chrome, or run `npx playwright install` once)
    ```
 
 The correct spelling is **DevFoundy**; the build fails on the misspelling.

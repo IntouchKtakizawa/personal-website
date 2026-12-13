@@ -538,7 +538,7 @@ export const skills: SkillGroup[] = [
     id: "creative",
     group: "Creative technology",
     items: ["Three.js", "WebGL shaders (AI-assisted)", "Blender", "Computer vision", "Video editing"],
-    evidence: ["frontlines", "stagetrack", "portfolio"],
+    evidence: ["frontlines", "stagetrack", "stagewrite", "portfolio"],
   },
   {
     id: "musictech",

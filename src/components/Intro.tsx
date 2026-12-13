@@ -77,7 +77,7 @@ export function Intro() {
   const current = phases.findIndex((p) => p.id === phase);
 
   return (
-    <div className={`intro${closing ? " is-closing" : ""}`} aria-hidden={closing}>
+    <div className={`intro${closing ? " is-closing" : ""}`} aria-hidden={closing} inert={closing}>
       <div className="intro-inner">
         <p className="intro-mark">
           <span className="logo-prompt">~/</span>kenta<span className="intro-caret" />

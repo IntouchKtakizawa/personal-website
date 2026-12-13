@@ -1671,3 +1671,16 @@ html[data-mode="brief"] .scene-index {
 .game-panel[hidden] {
   display: none;
 }
+
+/* The terminal input hides its own outline (it draws a caret instead), so
+   show keyboard focus on the whole prompt line. */
+.terminal-form:has(.terminal-input:focus-visible) {
+  outline: 2px solid var(--term-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-s);
+}
+
+/* WCAG 2.5.8: give the fade slider a 24 px tall hit area. */
+.fade-control input[type="range"] {
+  min-height: 24px;
+}
