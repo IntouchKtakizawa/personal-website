@@ -211,6 +211,7 @@ export const projects: Project[] = [
     summary:
       "A free learning platform with structured courses, pathways, interactive labs and assessments. More in the DevFoundy section below.",
     stack: ["JavaScript", "HTML", "CSS", "Node test runner"],
+    screen: { src: "images/projects/academy.webp", alt: "DevFoundy Academy course catalogue: 54 published courses and 19 in development across 6 schools", width: 1280, height: 800 },
     repo: "https://github.com/DevFoundy/academy",
     live: "https://devfoundyacadamy.is-cool.dev/",
     featured: true,
@@ -244,6 +245,7 @@ export const projects: Project[] = [
       "Meeting up with friends always turned into the same argument: someone picks a spot, and it’s usually convenient for them, not everyone. I wanted to replace that with a calculation, so the fair spot isn’t just whoever spoke first.",
     ],
     storyLabel: "./why-midpoint.sh",
+    screen: { src: "images/projects/midpoint.webp", alt: "Midpoint results in Bangkok: a map with numbered meeting spots and a ranked list showing each person's travel time", width: 1000, height: 484 },
     stack: ["TypeScript", "OpenStreetMap", "OSRM"],
     repo: "https://github.com/IntouchKtakizawa/Midpoint",
     live: "https://midpoint-two.vercel.app",

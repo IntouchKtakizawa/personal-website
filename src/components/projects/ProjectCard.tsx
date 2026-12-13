@@ -1,7 +1,7 @@
 import type { Project } from "../../data/types";
 import { Status } from "../ui/Status";
 import { Story } from "../ui/Story";
-import { categoryLabel } from "./projectUtils";
+import { categoryLabel, shotOf } from "./projectUtils";
 import { NotLiveYet, ProjectFacts, ProjectLinks, Stack } from "./ProjectLinks";
 import { store } from "../../state/store";
 
@@ -14,12 +14,12 @@ export function ProjectCard({ p, hidden }: { p: Project; hidden?: boolean }) {
       id={`project-${p.id}`}
       data-categories={p.categories.join(" ")}
       hidden={hidden}
-      onPointerEnter={() => p.image && store.set({ hoveredProject: p.id })}
+      onPointerEnter={() => shotOf(p) && store.set({ hoveredProject: p.id })}
       onPointerLeave={() => store.set({ hoveredProject: null })}
     >
       {p.image && (
         <figure className="project-media">
-          <img src={p.image.src} alt={p.image.alt} width={1280} height={800} loading="lazy" decoding="async" />
+          <img src={"/" + p.image.src} alt={p.image.alt} width={1280} height={800} loading="lazy" decoding="async" />
         </figure>
       )}
       <div className="project-body">
@@ -52,7 +52,7 @@ export function ProjectCard({ p, hidden }: { p: Project; hidden?: boolean }) {
         )}
         <Stack items={p.stack} />
         <div className="project-actions">
-          {p.image && (
+          {shotOf(p) && (
             <button
               type="button"
               className="btn btn--small btn--quiet exhibit-btn"

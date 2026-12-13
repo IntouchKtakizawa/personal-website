@@ -13,7 +13,7 @@ export function Flagship({ hidden }: { hidden?: boolean }) {
       hidden={hidden}
     >
       <figure className="project-media">
-        <img src={p.image!.src} alt={p.image!.alt} width={1280} height={800} loading="lazy" decoding="async" />
+        <img src={"/" + p.image!.src} alt={p.image!.alt} width={1280} height={800} loading="lazy" decoding="async" />
       </figure>
       <div className="flagship-body">
         <div className="flagship-main">

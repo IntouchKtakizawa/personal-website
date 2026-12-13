@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useUi } from "../../hooks/useStore";
 import { store } from "../../state/store";
-import { exhibited, projectById, categoryLabel } from "./projectUtils";
+import { exhibited, projectById, categoryLabel, shotOf } from "./projectUtils";
 import { Status } from "../ui/Status";
 import { NotLiveYet, ProjectFacts, ProjectLinks, Stack } from "./ProjectLinks";
 
@@ -65,9 +65,9 @@ export function ProjectDialog() {
               <span aria-hidden="true">×</span>
             </button>
           </header>
-          {p.image && (
+          {shotOf(p) && (
             <figure className="dialog-media">
-              <img src={p.image.src} alt={p.image.alt} width={1280} height={800} />
+              <img src={"/" + shotOf(p)!.src} alt={shotOf(p)!.alt} width={shotOf(p)!.width} height={shotOf(p)!.height} />
             </figure>
           )}
           <div className="project-meta">

@@ -40,6 +40,8 @@ export interface Project {
   storyLabel?: string;
   stack: string[];
   image?: { src: string; alt: string };
+  /** Screenshot for the 3D exhibition and the detail panel only (not the card). */
+  screen?: { src: string; alt: string; width: number; height: number };
   repo?: string;
   live?: string;
   links?: ProjectLink[];

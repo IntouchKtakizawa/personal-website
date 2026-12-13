@@ -14,8 +14,9 @@ const app = (
   </StrictMode>
 );
 
-// Production HTML is prerendered, so we hydrate it; the dev server starts empty.
-if (container.hasChildNodes()) hydrateRoot(container, app);
+// Production HTML is prerendered, so we hydrate it; the dev server starts empty
+// (just the <!--app--> placeholder comment).
+if (container.firstElementChild) hydrateRoot(container, app);
 else createRoot(container).render(app);
 
 requestAnimationFrame(() => startScrollTracking());
