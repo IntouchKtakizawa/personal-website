@@ -1,14 +1,39 @@
 {
   "name": "kenta-personal-website",
   "private": true,
-  "description": "Kenta Takizawa's personal portfolio. Static HTML/CSS/JS; no runtime dependencies.",
+  "version": "3.0.0",
+  "description": "Kenta Takizawa's personal portfolio: a prerendered React site with an optional real-time 3D stage.",
   "type": "module",
   "scripts": {
-    "render": "node scripts/render.mjs",
-    "check": "node scripts/render.mjs --check",
-    "serve": "python3 -m http.server 8000"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "og": "node scripts/og-image.mjs"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^26.1.0",
+    "typescript": "5.9",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

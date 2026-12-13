@@ -1,5 +1,6 @@
-// Portfolio content. Edit this file, then run `npm run render` to update
-// the generated regions of index.html (see README → "Updating content").
+// Portfolio content: the single source of truth for every word on the site.
+// Edit here; React components render it and the build prerenders it to HTML.
+import type { Achievement, Category, ChessResult, Education, LearningItem, Music, NowItem, Profile, Project, SkillGroup, TheatreCue } from "./types";
 //
 // Everything here is plain text: the renderer escapes it, so write normal
 // characters (’ — & …) rather than HTML entities.
@@ -10,7 +11,7 @@
 // - Only add a credential with `evidenceUrl` if a certificate exists.
 // - No grades, timetables, school names, exact dates or other students' names.
 
-export const profile = {
+export const profile: Profile = {
   name: "Kenta Takizawa",
   fullName: "Intouch Kenta Takizawa",
   location: "Bangkok, Thailand",
@@ -40,7 +41,7 @@ export const links = {
 // Projects
 // ---------------------------------------------------------------------------
 
-export const categories = [
+export const categories: Category[] = [
   { id: "ai", label: "AI" },
   { id: "productivity", label: "Productivity" },
   { id: "education", label: "Education" },
@@ -52,7 +53,7 @@ export const categories = [
 
 // status.tone: "live" | "building" | "early" | "archived"
 // size: "flagship" (one, rendered large), "feature" (image card), "compact" (text card)
-export const projects = [
+export const projects: Project[] = [
   {
     id: "stagewrite",
     title: "StageWrite Studio",
@@ -318,6 +319,21 @@ export const projects = [
     ],
   },
   {
+    id: "portfolio",
+    title: "This portfolio (version 3)",
+    size: "compact",
+    categories: ["creative", "experimental"],
+    status: { label: "Live · you are here", tone: "live" },
+    year: "2026",
+    summary:
+      "A prerendered React site with an optional real-time 3D stage: a project exhibition, a theatre rig you can cue, and quality tiers that adapt to your device.",
+    why: "Every word is plain HTML first. The 3D layer is an enhancement you can switch off.",
+    stack: ["React", "TypeScript", "Three.js", "React Three Fiber", "GLSL", "Vite", "Playwright"],
+    repo: "https://github.com/IntouchKtakizawa/personal-website",
+    caseStudy: { label: "How it’s built", href: "#build-notes" },
+    note: "Built with AI coding agents that I directed and reviewed.",
+  },
+  {
     id: "zombie",
     title: "ZOMBIE Invader",
     size: "compact",
@@ -335,7 +351,7 @@ export const projects = [
 // Theatre and technical production (no photos of other students; no names)
 // ---------------------------------------------------------------------------
 
-export const theatre = [
+export const theatre: TheatreCue[] = [
   {
     role: "Tech Director",
     production: "The Clique (inspired by Mean Girls)",
@@ -378,7 +394,7 @@ export const theatre = [
   },
 ];
 
-export const theatreResponsibilities = [
+export const theatreResponsibilities: string[] = [
   "Technical direction and production planning",
   "Stage lighting and lighting cue planning",
   "Audio playback and show control in QLab",
@@ -395,7 +411,7 @@ export const theatreResponsibilities = [
 // Music (no copyrighted audio or album artwork)
 // ---------------------------------------------------------------------------
 
-export const music = {
+export const music: Music = {
   instruments: ["Guitar", "Drums", "Bass"],
   tools: ["GarageBand", "MuseScore", "MIDI", "StageWrite"],
   originals: [
@@ -433,7 +449,7 @@ export const music = {
 // Education and learning
 // ---------------------------------------------------------------------------
 
-export const education = {
+export const education: Education = {
   stage: "Year 10 · IGCSE",
   subjects: [
     "Computer Science",
@@ -449,7 +465,7 @@ export const education = {
   aLevelHopes: ["Computer Science", "Mathematics", "Physics"],
 };
 
-export const achievements = [
+export const achievements: Achievement[] = [
   { title: "1st place — Japanese category, Eastern Language Interhouse", when: "2026", note: "Out of four teams" },
   { title: "Top of Year — Japanese", when: "2025–2026" },
   { title: "Top of Year — Japanese", when: "2024–2025" },
@@ -458,7 +474,7 @@ export const achievements = [
 
 // kind: "certificate" (needs evidenceUrl) | "completed" | "in-progress" | "study"
 // Entries with `show: false` are kept for reference but not rendered.
-export const learning = [
+export const learning: LearningItem[] = [
   {
     title: "AI Foundations",
     provider: "OpenAI Academy",
@@ -497,28 +513,45 @@ export const learning = [
 // Skills: shown as groups with the projects that used them. No percentages.
 // ---------------------------------------------------------------------------
 
-export const skills = [
+export const skills: SkillGroup[] = [
   {
+    id: "software",
     group: "Software development",
     items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Vite", "Python (basics)", "Git & GitHub", "Responsive design", "API integration"],
     evidence: ["stagewrite", "foundycanvas", "midpoint"],
   },
   {
+    id: "ai",
     group: "AI",
     items: ["AI-assisted development", "Prompt engineering", "LLM experimentation", "Multi-agent coding workflows", "AI product prototyping"],
     evidence: ["jarvis", "debateai", "algos"],
   },
   {
+    id: "infra",
     group: "Infrastructure & workflow",
     items: ["GitHub Pages", "Cloudflare Pages", "Vercel", "Firebase", "Supabase", "Authentication", "Offline sync", "Automated testing", "Technical documentation"],
     evidence: ["flashcards", "foundycanvas", "academy"],
   },
   {
+    id: "creative",
     group: "Creative technology",
-    items: ["Three.js", "Blender", "Computer vision", "Web Audio", "MIDI", "DAWs", "QLab", "Stage lighting", "Video editing"],
-    evidence: ["frontlines", "stagetrack", "stagewrite"],
+    items: ["Three.js", "WebGL shaders (AI-assisted)", "Blender", "Computer vision", "Video editing"],
+    evidence: ["frontlines", "stagetrack", "portfolio"],
   },
   {
+    id: "musictech",
+    group: "Music technology",
+    items: ["Web Audio", "MIDI", "DAWs"],
+    evidence: ["stagewrite", "sleeve"],
+  },
+  {
+    id: "theatre",
+    group: "Theatre production",
+    items: ["QLab", "Stage lighting", "Projection", "Show control"],
+    evidenceText: "Tech Director for The Clique · projection for Aladdin",
+  },
+  {
+    id: "people",
     group: "Working with people",
     items: ["Technical leadership", "Project management", "Collaboration", "Problem-solving", "Product thinking", "Research", "Creative direction", "Communication"],
     evidenceText: "Tech Director for The Clique · founder of DevFoundy",
@@ -529,18 +562,18 @@ export const skills = [
 // Chess: no ratings or titles. Results are the owner's own records.
 // ---------------------------------------------------------------------------
 
-export const chess = [
+export const chess: ChessResult[] = [
   { event: "Kings College Chess Tournament", when: "2026", result: "3rd overall · 4/6", detail: "280 competitors. Played the national champion of Thailand (loss) and three FIDE-rated opponents (1 win, 2 losses)" },
   { event: "GBAC Chess Tournament", when: "2026", result: "Team 1st", detail: "School boys’ team, 8–12 schools. 5 games: 4 wins, 1 loss" },
   { event: "Pattana Chess Tournament", when: "2025", result: "4th individual · team 3rd", detail: "6 games: 4 wins, 2 losses. Faced two FIDE-rated players (1 win, 1 loss)" },
   { event: "Kings College Chess Tournament", when: "2025", result: "Individual 12th–18th", detail: "School team" },
-]
+];
 
 // ---------------------------------------------------------------------------
 // Now and next
 // ---------------------------------------------------------------------------
 
-export const now = [
+export const now: NowItem[] = [
   { area: "Theatre", text: "Tech Director for The Clique." },
   { area: "Games", text: "Making Frontlines more fun to play, guided by playtesting." },
   { area: "Education", text: "Getting DevFoundy Academy accounts and sync ready to switch on." },
@@ -548,7 +581,7 @@ export const now = [
   { area: "Chess", text: "Blitz and bullet, and reviewing my mistakes." },
 ];
 
-export const next = [
+export const next: string[] = [
   "Study Computer Science, Mathematics and Physics at A Level",
   "Study software engineering, computer science or AI at university",
   "Grow DevFoundy into something sustainable that makes technical education easier to reach",
