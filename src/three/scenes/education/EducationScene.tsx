@@ -135,7 +135,7 @@ function EntryLabel({ entry, y }: { entry: Entry; y: number }) {
   const spec = useThemeSpec();
   const current = entry.kind === "current";
   const options = useMemo<LabelOptions>(() => ({ lines: entry.lines, size: 56 }), [entry]);
-  const height = 0.095 * entry.lines.length + 0.06;
+  const height = 0.12 * entry.lines.length + 0.07;
   return (
     <Label text={entry.key} options={options} height={height} color={current ? spec.accent : spec.ink} opacity={entry.kind === "planned" ? 0.62 : 1} position={[0, y + height / 2, 0]} raycast={() => null} />
   );

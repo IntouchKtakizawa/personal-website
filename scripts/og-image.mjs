@@ -27,6 +27,24 @@ try {
   await page.addStyleTag({ content: ".game-widget,.scene-index,.hero-hint{display:none!important}" });
   await page.mouse.move(600, 315);
   await page.waitForTimeout(5000);
+  // The terminal role types and deletes in a loop, pausing 1.8 s on each full
+  // word. Capture inside that pause so the card never shows half a word.
+  await page.waitForFunction(
+    () => {
+      const el = document.querySelector(".terminal .typed");
+      if (!el) return true;
+      const w = window;
+      const now = el.textContent ?? "";
+      if (w.__ogText !== now) {
+        w.__ogText = now;
+        w.__ogSince = performance.now();
+        return false;
+      }
+      return now.length > 3 && performance.now() - w.__ogSince > 700;
+    },
+    null,
+    { timeout: 20000, polling: 50 },
+  );
   await page.screenshot({ path: `${root}public/images/og.jpg`, type: "jpeg", quality: 86 });
   await browser.close();
   console.log("wrote public/images/og.jpg");

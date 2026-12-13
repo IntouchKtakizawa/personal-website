@@ -8,7 +8,7 @@ import { store, live } from "../../../state/store";
 import { cameraFocus } from "../../cameras/focus";
 import { stationIndex } from "../../cameras/stations";
 
-const RADIUS = 5.2;
+const RADIUS = 3.3;
 const STEP = (Math.PI * 2) / exhibited.length;
 const v = new Vector3();
 

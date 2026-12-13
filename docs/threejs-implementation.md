@@ -124,9 +124,19 @@ the music section adds rose.
 | Image 404 | That screen stays blank; the loader's progress still completes |
 | Slow load | The intro's 7 s failsafe and the pre-paint 8 s failsafe always release the page |
 
-`window.__stage` exposes `loseContext`, `restoreContext` and `info()` (draw
-calls, triangles, programs, camera position) for the Playwright suite and for
-debugging.
+`window.__stage` exposes `loseContext`, `restoreContext`, `info()` (draw
+calls, triangles, programs, camera position) and `bounds(i)` (station i's
+screen-space bounding box, used by `scripts/framing.mjs`) for the Playwright
+suite and for debugging.
+
+### Framing on wide screens
+
+Stations were composed at 1440×900. Each stage window's width is capped by
+the page wrapper, but the scene scales with the viewport height. Without a
+correction, a 1920×1080 screen draws the subject larger than its window.
+CameraRig compares the window's width-to-height ratio with the one the
+station was composed at (`fit`: 0.62 by default, 0.475 for the hero). It
+pulls the camera back by up to 1.6× to keep the subject's proportion.
 
 ## Known noise
 

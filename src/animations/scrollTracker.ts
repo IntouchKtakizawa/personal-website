@@ -14,6 +14,7 @@ interface Anchor {
   y: number; // document y of the stage window centre
   cx: number; // screen x of the window centre
   h: number; // window height
+  w: number; // window width
 }
 
 let anchors: Anchor[] = [];
@@ -22,12 +23,12 @@ function measure() {
   const sy = window.scrollY;
   anchors = sections.map((s) => {
     const el = document.querySelector<HTMLElement>(`[data-stage="${s.id}"]`) ?? document.getElementById(s.id);
-    if (!el) return { y: 0, cx: window.innerWidth / 2, h: 0 };
+    if (!el) return { y: 0, cx: window.innerWidth / 2, h: 0, w: 0 };
     const r = el.getBoundingClientRect();
     const visible = r.width > 0 && r.height > 0;
     return visible
-      ? { y: r.top + sy + r.height / 2, cx: r.left + r.width / 2, h: r.height }
-      : { y: r.top + sy + window.innerHeight * 0.4, cx: window.innerWidth / 2, h: 0 };
+      ? { y: r.top + sy + r.height / 2, cx: r.left + r.width / 2, h: r.height, w: r.width }
+      : { y: r.top + sy + window.innerHeight * 0.4, cx: window.innerWidth / 2, h: 0, w: 0 };
   });
   // Keep anchors strictly increasing so the index is always defined.
   for (let i = 1; i < anchors.length; i++) anchors[i].y = Math.max(anchors[i].y, anchors[i - 1].y + 1);
@@ -55,6 +56,7 @@ export function updateScroll() {
   const syB = b.y - window.scrollY;
   const y = syA + (syB - syA) * travel;
   live.frame.x = a.cx + (b.cx - a.cx) * travel;
+  live.frame.w = a.w + (b.w - a.w) * travel;
   live.frame.y = Math.min(vh * 1.3, Math.max(-vh * 0.6, y));
   live.frame.ready = true;
 }

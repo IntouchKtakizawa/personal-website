@@ -40,6 +40,13 @@ Playwright's bundled headless Chromium with SwiftShader software WebGL.
 | `a11y.spec.ts` | axe in dark and light, Immersive and Brief; keyboard skip link and visible focus |
 | `screenshots.spec.ts` | Both themes at **390, 430, 768, 1024, 1440 and 1920 px**: the top of the immersive page with the stage running, and the full page in Brief mode. That is 24 images, written to `test-results/screens/` (not committed) |
 
+## Visual review tooling
+
+| Script | What it does |
+| --- | --- |
+| `scripts/review-shots.mjs` | Centres each station's stage window and captures it, for dark and light at 1440, dark at 768, both themes at 390, and Static at 1440 and 390. Writes contact sheets to `test-results/review/` |
+| `scripts/framing.mjs` | Projects each scene's bounding box to screen pixels and reports how far it extends past its stage window, at 1024, 1440 and 1920 px. Uses `window.__stage.bounds(i)` |
+
 ## Bugs found by testing, and fixed
 
 1. The intro kept a focusable button while `aria-hidden` (axe
@@ -50,6 +57,18 @@ Playwright's bundled headless Chromium with SwiftShader software WebGL.
    evidence was restored, with the new project added alongside it.
 4. Scenes stalled on the first visit while their shaders compiled
    (performance run). Hidden scenes are now prewarmed in idle time.
+5. Several scenes extended behind the copy column (visual review and
+   framing script): the Education labels, the Projects carousel and the
+   chess plinth. The stations were reframed, the carousel and plinth
+   shrunk, and the camera now pulls back on wide screens.
+6. In Static, sections with no 2D fallback kept an empty half-width column.
+   They now drop to one column.
+7. The OG card was captured with the hero terminal mid-word. The capture
+   script now waits for the typing to pause.
+8. `vercel.json` had a `Permissions-Policy` directive (`interest-cohort`)
+   that current Chrome logs as unrecognised. It is removed.
+   `vite preview` doesn't apply `vercel.json`, so the e2e console check
+   could not have caught this.
 
 ## Not covered
 

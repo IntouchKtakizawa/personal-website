@@ -49,7 +49,7 @@ export const live = {
   /** Last pointer target: true when over a transparent stage window. */
   pointerOnStage: false,
   /** Optical centre for the camera, in CSS pixels (set from stage windows). */
-  frame: { x: 0, y: 0, ready: false },
+  frame: { x: 0, y: 0, w: 0, ready: false },
   /** Time the intro reveal started (performance.now()), or 0. */
   introAt: 0,
   /** Wall-clock fps sample from the performance monitor. */

@@ -447,6 +447,16 @@ html:not([data-stage="on"]) .stage-window {
   min-height: 0;
 }
 
+/* ...and their band drops to one column, so the copy isn't squeezed beside
+   a blank half-width gap (Static tier, no WebGL, context lost). */
+html:not([data-stage="on"]) .scene-band:not(:has(> .stage-window .stage-fallback:not(:empty))):not(:has(> .stage-window .stage-controls)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html:not([data-stage="on"]) .scene-band:not(:has(> .stage-window .stage-fallback:not(:empty))):not(:has(> .stage-window .stage-controls)) > .scene-copy {
+  max-width: 46rem;
+}
+
 
 .stage-controls {
   position: absolute;

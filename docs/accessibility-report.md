@@ -30,8 +30,15 @@ Automated tools catch only part of what matters. The rest is below.
     looks are the cue list and status, and the skill constellation is the skill
     buttons and evidence panel.
 - **Contrast:** checked by axe in both themes. The palettes keep v2's
-  values, which were chosen for AA. Text over the 3D stage sits on the page
-  background, and the stage windows hold no text.
+  values, which were chosen for AA. axe cannot see canvas pixels, so the
+  copy column was checked against the 3D separately. Each station's camera
+  frames its subject inside its stage window, and on wide screens the camera
+  pulls back to keep that fit. In screenshots of every station in both themes
+  at 1440 px, no 3D object sits behind body text. The bounding-box script
+  (`scripts/framing.mjs`) still reports up to about 100 px of floor elements
+  (rugs, plinths, turntables) past the window edge at 1440 and 1920 px. These
+  are low-contrast floor surfaces, not objects behind text, but they were
+  judged by eye, not measured for contrast.
 - **Adapts:** with CSS off or JavaScript off the page reads in logical order;
   the prerendered HTML is the whole site. The layout reflows to 390 px with no
   horizontal scrolling (see the screenshots in the testing report).
@@ -94,7 +101,7 @@ Automated tools catch only part of what matters. The rest is below.
 | Project dialog by keyboard | Playwright test | Opens; Escape closes it; focus returns to the opener |
 | Reduced motion | Playwright emulation | Intro skipped; stage renders on demand |
 | 390 px layout, both themes | Screenshots (see the testing report) | No horizontal scroll; the stage sits below the copy |
-| Visual check of every 3D scene in both themes | In-browser review at 1440 px | Scenes framed inside their windows; text never drawn over the 3D subject |
+| Visual check of every 3D scene | `scripts/review-shots.mjs`: each station centred and captured, dark and light at 1440, dark at 768, both themes at 390, Static at 1440 and 390 | Found and fixed: the Education labels, the Projects carousel and the chess plinth sat behind the copy, and Static left a blank half-width column beside sections with no 2D fallback. After the fixes, no 3D object sits behind body text in any of those captures |
 
 ## Not yet done (gaps)
 

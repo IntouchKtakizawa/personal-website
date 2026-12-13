@@ -308,11 +308,11 @@ export default function ChessScene() {
     <group>
       {/* Low plinth the board rests on. */}
       <mesh position-y={0.13} receiveShadow={castShadow} castShadow={castShadow} raycast={() => null}>
-        <cylinderGeometry args={[2.35, 2.5, 0.26, Math.max(24, segments * 2)]} />
+        <cylinderGeometry args={[1.98, 2.1, 0.26, Math.max(24, segments * 2)]} />
         <meshStandardMaterial color={spec.frame} roughness={0.78} metalness={0.1} />
       </mesh>
       <mesh position-y={0.262} rotation-x={-Math.PI / 2} raycast={() => null}>
-        <ringGeometry args={[2.32, 2.34, Math.max(48, segments * 3)]} />
+        <ringGeometry args={[1.95, 1.97, Math.max(48, segments * 3)]} />
         <meshBasicMaterial color={spec.accent} toneMapped={false} transparent opacity={0.7} />
       </mesh>
 
@@ -378,7 +378,7 @@ export default function ChessScene() {
       </group>
 
       {/* Captured pieces resting on the plinth beside the board. */}
-      <group position={[1.85, 0.262, 0.6]}>
+      <group position={[1.58, 0.262, 0.72]}>
         <mesh geometry={geos.bishop} position={[0, 0.07, 0]} rotation={[0, 0.6, Math.PI / 2]} castShadow={castShadow} raycast={() => null}>
           <meshStandardMaterial color={tones.black} roughness={0.7} />
         </mesh>

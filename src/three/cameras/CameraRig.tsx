@@ -15,6 +15,9 @@ const eye = new Vector3();
 const look = new Vector3();
 const smoothLook = new Vector3();
 
+/** Default stage-window width ÷ viewport height the stations were composed at (1440×900). */
+const FIT_RATIO = 0.62;
+
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
@@ -43,7 +46,15 @@ export function CameraRig() {
 
     // Portrait screens: pull back so the subject still fits the window.
     const aspect = size.width / Math.max(1, size.height);
-    const pull = aspect < 1 ? 1 + (1 - aspect) * 1.1 : aspect < 1.3 ? 1 + (1.3 - aspect) * 0.5 : 1;
+    let pull = aspect < 1 ? 1 + (1 - aspect) * 1.1 : aspect < 1.3 ? 1 + (1.3 - aspect) * 0.5 : 1;
+    // Wide screens: the stage window's width is capped by the page wrapper,
+    // but the scene scales with the viewport height. Pull back so the subject
+    // keeps the proportion of its window it was composed for (at 1440×900).
+    if (aspect >= 1.3 && live.frame.w > 0) {
+      const windowRatio = live.frame.w / size.height;
+      const composed = MathUtils.lerp(a.fit ?? FIT_RATIO, b.fit ?? FIT_RATIO, f);
+      pull *= MathUtils.clamp(composed / windowRatio, 1, 1.6);
+    }
 
     lookA.set(a.origin[0] + a.look[0], a.origin[1] + a.look[1], a.origin[2] + a.look[2]);
     lookB.set(b.origin[0] + b.look[0], b.origin[1] + b.look[1], b.origin[2] + b.look[2]);
