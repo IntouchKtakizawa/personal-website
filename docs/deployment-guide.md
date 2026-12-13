@@ -47,3 +47,22 @@ The v2 site on `main` stays live until v3 has been reviewed.
 - Open `/`, `/?mode=brief` and `/?quality=static`.
 - Check the social card with a link preview tool (the image is `/images/og.jpg`).
 - If anything changed, update `sitemap.xml` `<lastmod>`.
+
+## GitHub Pages mirror
+
+The same commit is also published to
+https://intouchktakizawa.github.io/personal-website/ by
+`.github/workflows/pages.yml` (Pages source: GitHub Actions). That copy is
+served from a subpath, so the workflow builds with
+`BASE_PATH=/personal-website/`, and every file from `public/` is referenced
+through `asset()` (`src/utils/asset.ts`), never with a bare leading `/`.
+Canonical and Open Graph URLs still point to kentalabs.vercel.app.
+
+To test the subpath build locally:
+
+```bash
+BASE_PATH=/personal-website/ npm run build
+```
+
+Then serve a folder that contains `dist` renamed to `personal-website/`,
+and open `/personal-website/`.

@@ -6,6 +6,7 @@ import { Rich } from "../components/ui/Rich";
 import { TagList } from "../components/ui/TagList";
 import { store } from "../state/store";
 import { useUi } from "../hooks/useStore";
+import { asset } from "../utils/asset";
 
 function EcosystemControls() {
   const active = useUi((s) => s.dfProduct);
@@ -42,7 +43,7 @@ export function DevFoundy() {
         <>
           <CueLabel id="devfoundy" />
           <div className="df-head">
-            <img className="df-mark" src="/images/devfoundy-mark.svg" alt="" width={72} height={72} />
+            <img className="df-mark" src={asset("images/devfoundy-mark.svg")} alt="" width={72} height={72} />
             <div>
               <h2 id="devfoundy-title" className="section-title">
                 DevFoundy<span className="df-dot">.</span>
@@ -67,7 +68,7 @@ export function DevFoundy() {
 
       <div className="academy plate">
         <figure className="academy-media">
-          <img src="/images/projects/academy.webp" alt={df.academy.imageAlt} width={1280} height={800} loading="lazy" decoding="async" />
+          <img src={asset("images/projects/academy.webp")} alt={df.academy.imageAlt} width={1280} height={800} loading="lazy" decoding="async" />
         </figure>
         <div className="academy-body">
           <h3 className="block-title">{df.academy.title}</h3>

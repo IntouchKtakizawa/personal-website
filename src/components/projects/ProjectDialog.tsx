@@ -4,6 +4,7 @@ import { store } from "../../state/store";
 import { exhibited, projectById, categoryLabel, shotOf } from "./projectUtils";
 import { Status } from "../ui/Status";
 import { NotLiveYet, ProjectFacts, ProjectLinks, Stack } from "./ProjectLinks";
+import { asset } from "../../utils/asset";
 
 /**
  * Project focus panel. Opening it also tells the 3D exhibition which screen
@@ -67,7 +68,7 @@ export function ProjectDialog() {
           </header>
           {shotOf(p) && (
             <figure className="dialog-media">
-              <img src={"/" + shotOf(p)!.src} alt={shotOf(p)!.alt} width={shotOf(p)!.width} height={shotOf(p)!.height} />
+              <img src={asset(shotOf(p)!.src)} alt={shotOf(p)!.alt} width={shotOf(p)!.width} height={shotOf(p)!.height} />
             </figure>
           )}
           <div className="project-meta">

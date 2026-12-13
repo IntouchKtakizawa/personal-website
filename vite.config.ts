@@ -3,6 +3,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
+  // "/" on Vercel; "/personal-website/" for the GitHub Pages build.
+  base: process.env.BASE_PATH ?? "/",
   plugins: [react()],
   build: {
     target: "es2022",

@@ -4,6 +4,7 @@ import { Story } from "../ui/Story";
 import { categoryLabel, shotOf } from "./projectUtils";
 import { NotLiveYet, ProjectFacts, ProjectLinks, Stack } from "./ProjectLinks";
 import { store } from "../../state/store";
+import { asset } from "../../utils/asset";
 
 export function ProjectCard({ p, hidden }: { p: Project; hidden?: boolean }) {
   const isFeature = p.size === "feature";
@@ -19,7 +20,7 @@ export function ProjectCard({ p, hidden }: { p: Project; hidden?: boolean }) {
     >
       {p.image && (
         <figure className="project-media">
-          <img src={"/" + p.image.src} alt={p.image.alt} width={1280} height={800} loading="lazy" decoding="async" />
+          <img src={asset(p.image.src)} alt={p.image.alt} width={1280} height={800} loading="lazy" decoding="async" />
         </figure>
       )}
       <div className="project-body">

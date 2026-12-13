@@ -1,4 +1,5 @@
 import { LinearMipmapLinearFilter, SRGBColorSpace, Texture, TextureLoader } from "three";
+import { asset } from "../../utils/asset";
 
 // One shared cache for project screenshots. Screens render immediately with
 // a blank panel and switch to the image when it arrives; a failed image just
@@ -23,7 +24,7 @@ export function getTexture(src: string, maxAnisotropy = 4): Entry {
   pending++;
   const entry = e;
   loader.load(
-    src.startsWith("/") ? src : `/${src}`,
+    asset(src),
     (t) => {
       t.colorSpace = SRGBColorSpace;
       t.anisotropy = maxAnisotropy;

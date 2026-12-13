@@ -2,6 +2,7 @@ import { flagship as p } from "./projectUtils";
 import { Status } from "../ui/Status";
 import { ProjectFacts, ProjectLinks, Stack } from "./ProjectLinks";
 import { store } from "../../state/store";
+import { asset } from "../../utils/asset";
 
 export function Flagship({ hidden }: { hidden?: boolean }) {
   return (
@@ -13,7 +14,7 @@ export function Flagship({ hidden }: { hidden?: boolean }) {
       hidden={hidden}
     >
       <figure className="project-media">
-        <img src={"/" + p.image!.src} alt={p.image!.alt} width={1280} height={800} loading="lazy" decoding="async" />
+        <img src={asset(p.image!.src)} alt={p.image!.alt} width={1280} height={800} loading="lazy" decoding="async" />
       </figure>
       <div className="flagship-body">
         <div className="flagship-main">

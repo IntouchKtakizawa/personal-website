@@ -3,6 +3,7 @@ import { links } from "../data/content";
 import { ExtLink } from "../components/ui/ExtLink";
 import { Terminal } from "../components/Terminal";
 import { exhibited, shotOf } from "../components/projects/projectUtils";
+import { asset } from "../utils/asset";
 
 /** Static stand-in for the 3D exhibition: real screenshots in perspective. */
 function HeroFallback() {
@@ -10,7 +11,7 @@ function HeroFallback() {
   return (
     <div className="hero-fallback" aria-hidden="true">
       {shots.map((p, i) => (
-        <img key={p.id} src={"/" + shotOf(p)!.src} alt="" width={1280} height={800} loading={i < 2 ? "eager" : "lazy"} style={{ ["--i" as string]: i }} />
+        <img key={p.id} src={asset(shotOf(p)!.src)} alt="" width={1280} height={800} loading={i < 2 ? "eager" : "lazy"} style={{ ["--i" as string]: i }} />
       ))}
     </div>
   );
