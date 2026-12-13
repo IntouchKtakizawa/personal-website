@@ -141,3 +141,72 @@ test("project cards: consistent footer alignment per row and responsive grid", a
   const cols = await page.evaluate(() => getComputedStyle(document.getElementById("project-grid")!).gridTemplateColumns.split(" ").length);
   expect(cols).toBe(1);
 });
+
+test("quick list keeps its row layout (summary readable, titles unbroken)", async ({ page }) => {
+  for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(vp);
+    await page.goto("/?quality=low");
+    await settle(page);
+    await page.getByRole("button", { name: "Quick list" }).click();
+    const r = await page.evaluate(() => {
+      const rows = [...document.querySelectorAll<HTMLElement>(".work-body--list .project-grid .project")].filter((e) => e.offsetParent);
+      return rows.map((row) => {
+        const t = row.querySelector<HTMLElement>(".project-title")!;
+        const s = row.querySelector<HTMLElement>(".project-summary")!;
+        const lineH = parseFloat(getComputedStyle(t).lineHeight) || 24;
+        return { summaryW: s.getBoundingClientRect().width, titleLines: Math.round(t.getBoundingClientRect().height / lineH), titleClip: t.scrollWidth > t.clientWidth + 1 };
+      });
+    });
+    expect(r.length).toBeGreaterThan(5);
+    for (const row of r) {
+      expect(row.summaryW).toBeGreaterThanOrEqual(vp.width > 760 ? 300 : 280);
+      expect(row.titleClip).toBe(false);
+      expect(row.titleLines).toBeLessThanOrEqual(2);
+    }
+  }
+});
+
+test("phone camera stays on the right station near Skills, Now and Contact", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/?quality=high");
+  await settle(page);
+  await page.waitForFunction(() => (window as any).__stage, null, { timeout: 30_000 });
+  const expected: Record<string, number> = { work: 2, skills: 8, now: 9, contact: 10 };
+  for (const [id, idx] of Object.entries(expected)) {
+    await page.evaluate((id) => {
+      const win = document.querySelector<HTMLElement>(`[data-stage="${id}"]`);
+      const el = win && win.offsetHeight > 0 ? win : document.getElementById(id)!;
+      el.scrollIntoView({ block: id === "now" ? "start" : "center", behavior: "instant" });
+    }, id);
+    await page.waitForTimeout(700);
+    const scroll = await page.evaluate(() => ((window as any).__stage.info() as { scroll: number }).scroll);
+    expect(Math.abs(scroll - idx), `${id}: live.scroll=${scroll}`).toBeLessThan(0.35);
+  }
+});
+
+test("Auto quality does not step down just because the stage is idling", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/"); // no ?quality: the runtime governor is in charge
+  await settle(page);
+  await page.waitForFunction(() => (window as any).__stage, null, { timeout: 30_000 });
+  await page.evaluate(() => document.getElementById("theatre")?.scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForTimeout(3000); // past the 2.5 s active window: now idling at 30 fps
+  const before = await page.evaluate(() => document.documentElement.dataset.tier);
+  await page.waitForTimeout(20_000); // enough for two decline-cooldown cycles
+  const after = await page.evaluate(() => document.documentElement.dataset.tier);
+  expect(after).toBe(before);
+  // And the idle rate really is lower than the active one (GPU saved while reading).
+  const rate = async () => {
+    const f0 = await page.evaluate(() => ((window as any).__stage.info() as { frame: number }).frame);
+    await page.waitForTimeout(2000);
+    const f1 = await page.evaluate(() => ((window as any).__stage.info() as { frame: number }).frame);
+    return (f1 - f0) / 2;
+  };
+  const idle = await rate();
+  await page.mouse.move(100, 100);
+  const jitter = setInterval(() => page.mouse.move(100 + Math.random() * 300, 100 + Math.random() * 300).catch(() => {}), 100);
+  const active = await rate();
+  clearInterval(jitter);
+  expect(idle, `idle ${idle}/s vs active ${active}/s`).toBeLessThan(active * 0.75);
+});

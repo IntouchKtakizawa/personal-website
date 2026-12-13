@@ -1801,16 +1801,16 @@ html[data-mode="brief"] .scene-index {
    a pinned footer with the stack and the actions. Footers align across a
    row however long the summaries are. */
 
-.project-grid {
+.work-body--cards .project-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
   align-items: stretch;
 }
 
-.project-grid--compact {
+.work-body--cards .project-grid--compact {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
 }
 
-.project:not(.project--compact) {
+.work-body--cards .project:not(.project--compact) {
   display: flex;
   flex-direction: column;
   position: relative;
@@ -1819,18 +1819,18 @@ html[data-mode="brief"] .scene-index {
   transition: border-color var(--dur-2, 0.2s) var(--ease), transform var(--dur-2, 0.2s) var(--ease), box-shadow var(--dur-2, 0.2s) var(--ease);
 }
 
-html[data-stage="on"] .project:not(.project--compact) {
+html[data-stage="on"] .work-body--cards .project:not(.project--compact) {
   background: linear-gradient(180deg, color-mix(in srgb, var(--plate-bg) 90%, var(--accent) 10%), var(--plate-bg) 40%);
 }
 
-.project:not(.project--compact):hover,
-.project:not(.project--compact):focus-within {
+.work-body--cards .project:not(.project--compact):hover,
+.work-body--cards .project:not(.project--compact):focus-within {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project:not(.project--compact):hover {
+  .work-body--cards .project:not(.project--compact):hover {
     transform: translateY(-2px);
   }
   .project-media img {
@@ -1892,7 +1892,7 @@ html[data-stage="on"] .project:not(.project--compact) {
   font-size: clamp(1.4rem, 1.15rem + 0.6vw, 1.7rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   text-wrap: balance;
 }
 
@@ -1903,7 +1903,7 @@ html[data-stage="on"] .project:not(.project--compact) {
   overflow-wrap: anywhere;
 }
 
-.project-foot {
+.work-body--cards .project-foot {
   margin-top: auto;
   padding-top: var(--space-3);
   display: grid;
@@ -1911,7 +1911,7 @@ html[data-stage="on"] .project:not(.project--compact) {
   min-width: 0;
 }
 
-.project-foot .stack {
+.work-body--cards .project-foot .stack {
   margin: 0;
   padding: 0;
   display: flex;
@@ -1920,29 +1920,29 @@ html[data-stage="on"] .project:not(.project--compact) {
   list-style: none;
 }
 
-.project-foot .stack li {
+.work-body--cards .project-foot .stack li {
   font-size: 0.76rem;
   padding: 0.18rem 0.55rem;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
-.project-actions {
+.work-body--cards .project-actions {
   margin-top: 0;
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
   gap: var(--space-2);
 }
 
-.project-actions .project-links {
+.work-body--cards .project-actions .project-links {
   display: contents;
 }
 
-.project-actions .btn {
+.work-body--cards .project-actions .btn {
   min-height: 44px;
 }
 
-.project-actions .project-note {
+.work-body--cards .project-actions .project-note {
   flex-basis: 100%;
   font-size: 0.82rem;
   line-height: 1.45;
@@ -1955,7 +1955,7 @@ html[data-stage="on"] .project:not(.project--compact) {
 }
 
 @media (max-width: 480px) {
-  .project-actions .btn {
+  .work-body--cards .project-actions .btn {
     flex: 1 1 calc(50% - var(--space-2));
     justify-content: center;
   }
@@ -1966,4 +1966,29 @@ html[data-stage="on"] .project:not(.project--compact) {
 .project-body > .story {
   align-self: flex-start;
   max-width: 100%;
+}
+
+/* Quick list: the footer wrapper steps aside so stack and actions are grid children of the row again. */
+.work-body--list .project-foot {
+  display: contents;
+}
+
+@media (min-width: 761px) {
+  .work-body--list .project-body {
+    grid-template-columns: minmax(13rem, 0.34fr) minmax(0, 1fr) minmax(0, 24rem);
+  }
+}
+
+/* A long project note wraps inside the actions column instead of squeezing the summary. */
+.work-body--list .project-actions {
+  min-width: 0;
+}
+
+.work-body--list .project-actions .project-note {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.work-body--list .project-title {
+  font-size: 1.25rem;
 }

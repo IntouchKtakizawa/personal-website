@@ -35,15 +35,22 @@ try {
       }, id);
       await page.waitForTimeout(3500);
       const r = await page.evaluate(async () => {
+        // Keep the stage in its full-rate "active" mode for the whole sample, as
+        // during a real scroll; otherwise the new build's 30 fps idle mode
+        // would be compared with a baseline that never idles.
+        let k = 0;
+        const keepActive = setInterval(() => window.dispatchEvent(new PointerEvent("pointermove", { clientX: 700 + (k++ % 9) * 20, clientY: 400 })), 100);
+        const f0 = window.__stage.info().frame;
         const dts = [];
         let last = performance.now();
         const t0 = last;
         await new Promise((res) => { const f = (t) => { dts.push(t - last); last = t; t - t0 < 3000 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+        clearInterval(keepActive);
         dts.shift();
         const s = [...dts].sort((a, b) => a - b);
         const st = window.__stage.stats?.() ?? {};
         const inf = window.__stage.info();
-        return { fps: +(1000 / (dts.reduce((a, b) => a + b, 0) / dts.length)).toFixed(1), p95: +s[Math.floor(s.length * 0.95)].toFixed(1), worst: +s[s.length - 1].toFixed(1), ...st, calls: inf.calls, drawnTris: inf.triangles };
+        return { renderedPerSec: +((window.__stage.info().frame - f0) / 3).toFixed(1), fps: +(1000 / (dts.reduce((a, b) => a + b, 0) / dts.length)).toFixed(1), p95: +s[Math.floor(s.length * 0.95)].toFixed(1), worst: +s[s.length - 1].toFixed(1), ...st, calls: inf.calls, drawnTris: inf.triangles };
       });
       out.push({ tier, id, ...r });
       console.error(tier, id, JSON.stringify(r));

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import { Box3, Vector3 } from "three";
-import { store } from "../../state/store";
+import { live, store } from "../../state/store";
 import { STATION_SPACING } from "../cameras/stations";
 
 declare global {
@@ -82,7 +82,7 @@ export function ContextGuard({ onRestart }: { onRestart: () => void }) {
         });
         return { meshes, instanced, tris: Math.round(tris), transparent, lights, shadowCasters, geometries: geos.size, materials: mats.size };
       },
-      info: () => ({ ...gl.info.render, memory: { ...gl.info.memory }, programs: gl.info.programs?.length, camera: camera.position.toArray().map((v) => Math.round(v * 100) / 100) }),
+      info: () => ({ scroll: live.scroll, ...gl.info.render, memory: { ...gl.info.memory }, programs: gl.info.programs?.length, camera: camera.position.toArray().map((v) => Math.round(v * 100) / 100) }),
     };
     return () => {
       canvas.removeEventListener("webglcontextlost", lost);

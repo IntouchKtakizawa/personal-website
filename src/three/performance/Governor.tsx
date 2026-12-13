@@ -1,9 +1,10 @@
 import { PerformanceMonitor } from "@react-three/drei";
 import { useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { live, store } from "../../state/store";
 import { adaptTier } from "../../state/preferences";
 import { TIERS } from "./tiers";
+import { idleSignal } from "./idleSignal";
 import { decide, initialPolicy, type MonitorEvent, type PolicyState } from "./tierPolicy";
 
 /**
@@ -14,6 +15,7 @@ import { decide, initialPolicy, type MonitorEvent, type PolicyState } from "./ti
  */
 export function Governor() {
   const setDpr = useThree((s) => s.setDpr);
+  const idle = useSyncExternalStore(idleSignal.subscribe, idleSignal.get, idleSignal.getServer);
   const policy = useRef<PolicyState>(initialPolicy(performance.now()));
   const apply = (event: MonitorEvent) => {
     const { tier, tierChoice } = store.get();
@@ -33,6 +35,11 @@ export function Governor() {
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
   }, []);
+
+  // While the stage idles at 30 fps the monitor would read 30 and call it a
+  // slow device. Unmounting it discards those samples; it restarts clean the
+  // moment the visitor scrolls again.
+  if (idle) return null;
 
   return (
     <PerformanceMonitor

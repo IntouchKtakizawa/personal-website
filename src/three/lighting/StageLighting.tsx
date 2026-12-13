@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
-import { Color, DirectionalLight, Fog, HemisphereLight, MathUtils, Object3D } from "three";
+import { Color, DirectionalLight, Fog, HemisphereLight, MathUtils, Object3D, PointLight } from "three";
+import { theatreFill } from "./theatreFill";
 import { live } from "../../state/store";
 import { usePalette, useBudget } from "../context";
-import { stations } from "../cameras/stations";
+import { stationIndex, stations } from "../cameras/stations";
 import { useUi } from "../../hooks/useStore";
 
 /** Mood weight (0..1) for one mood at the current scroll position. */
@@ -32,6 +33,8 @@ export function StageLighting() {
   const key = useRef<DirectionalLight>(null);
   const shadowState = useRef({ station: -1, n: 0 });
   const hemi = useRef<HemisphereLight>(null);
+  const fill = useRef<PointLight>(null);
+  const theatreOrigin = stations[stationIndex("theatre")].origin;
   const target = useMemo(() => new Object3D(), []);
   const bg = useMemo(() => new Color(), []);
   const fog = useMemo(() => new Fog("#12110f", 16, 62), []);
@@ -93,11 +96,17 @@ export function StageLighting() {
       hemi.current.intensity = palette.fillIntensity * (1 - darkHouse * 0.7);
     }
     scene.environmentIntensity = palette.envIntensity * (1 - darkHouse * 0.6);
+    if (fill.current) {
+      fill.current.color.copy(theatreFill.color);
+      fill.current.intensity = theatreFill.intensity;
+    }
   });
 
   return (
     <>
       <hemisphereLight ref={hemi} />
+      {/* Always present (intensity 0 away from the Theatre) so the light count, and with it every shader program, never changes. */}
+      <pointLight ref={fill} position={[theatreOrigin[0], theatreOrigin[1] + 3.2, theatreOrigin[2] + 4.4]} distance={14} decay={2} intensity={0} />
       <directionalLight
         ref={key}
         castShadow={budget.shadows}

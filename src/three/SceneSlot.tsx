@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import type { Group } from "three";
 import { live, store } from "../state/store";
@@ -14,6 +14,12 @@ export function SceneSlot({ index, children }: { index: number; children: ReactN
   const group = useRef<Group>(null);
   const state = useRef<SlotState>({ visible: index === 0, weight: index === 0 ? 1 : 0, index });
   const value = useMemo(() => state, []);
+
+  // Slots other than the first start hidden: prune them from matrix updates
+  // from the first frame, not only after their first visible → hidden change.
+  useLayoutEffect(() => {
+    if (group.current && index !== 0) group.current.matrixWorldAutoUpdate = false;
+  }, [index]);
 
   useFrame(() => {
     const d = Math.abs(live.scroll - index);

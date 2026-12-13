@@ -22,13 +22,18 @@ let anchors: Anchor[] = [];
 function measure() {
   const sy = window.scrollY;
   anchors = sections.map((s) => {
-    const el = document.querySelector<HTMLElement>(`[data-stage="${s.id}"]`) ?? document.getElementById(s.id);
-    if (!el) return { y: 0, cx: window.innerWidth / 2, h: 0, w: 0 };
-    const r = el.getBoundingClientRect();
-    const visible = r.width > 0 && r.height > 0;
-    return visible
-      ? { y: r.top + sy + r.height / 2, cx: r.left + r.width / 2, h: r.height, w: r.width }
-      : { y: r.top + sy + window.innerHeight * 0.4, cx: window.innerWidth / 2, h: 0, w: 0 };
+    const stage = document.querySelector<HTMLElement>(`[data-stage="${s.id}"]`);
+    const section = document.getElementById(s.id);
+    const r = stage?.getBoundingClientRect();
+    if (r && r.width > 0 && r.height > 0) {
+      return { y: r.top + sy + r.height / 2, cx: r.left + r.width / 2, h: r.height, w: r.width };
+    }
+    // No visible stage window (collapsed on narrow screens, or Static): anchor
+    // on the section itself. A display:none element reports a zero rect at the
+    // document origin, which would tie this station to the current scroll.
+    if (!section) return { y: 0, cx: window.innerWidth / 2, h: 0, w: 0 };
+    const sr = section.getBoundingClientRect();
+    return { y: sr.top + sy + Math.min(sr.height / 2, window.innerHeight * 0.5), cx: window.innerWidth / 2, h: 0, w: 0 };
   });
   // Keep anchors strictly increasing so the index is always defined.
   for (let i = 1; i < anchors.length; i++) anchors[i].y = Math.max(anchors[i].y, anchors[i - 1].y + 1);
